@@ -13,3 +13,12 @@ Default five-role vocabulary: `needs-triage`, `needs-info`, `ready-for-agent`, `
 ### Domain docs
 
 Single-context: one `GLOSSARY.md` and `docs/adr/` at the repo root. See `docs/agents/domain.md`.
+
+## Coding conventions (Unity)
+
+- No coroutines. Write async code with UniTask. (`[UnityTest]` requires `IEnumerator`; wrap the body with `UniTask.ToCoroutine` there.)
+- No `async void`.
+- Return failures that callers are expected to handle as a Result type, not exceptions.
+- Every `.Forget()` gets an exception handler, e.g. `.Forget(Debug.LogException)`.
+- Dependency injection uses VContainer. Things that must survive scene changes are registered in `RootLifetimeScope` (created via `VContainerSettings`); each scene has its own child `LifetimeScope`.
+- Project assets live under `Assets/_Project/`.

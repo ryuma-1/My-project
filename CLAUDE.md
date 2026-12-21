@@ -1,5 +1,9 @@
 # CLAUDE.md
 
+## Workflow
+
+Before starting work on an issue, read `docs/workflow.md`: branches, where to wait for the user's confirmation, what Claude may decide, and when to create issues.
+
 ## Agent skills
 
 ### Issue tracker

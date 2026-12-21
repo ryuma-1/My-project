@@ -11,8 +11,7 @@
 | `docs/story/` | あらすじ、章構成、演出 | #4 で物語の骨組みを決めるときに決める |
 
 - ファイル名は英語の小文字とハイフンにする（例: `protagonist.md`、`magic-and-technology.md`）
-- 新しい資料は、同じフォルダの `_template.md` をコピーして作る（[キャラクター](characters/_template.md)、[世界観](worldbuilding/_template.md)）
-- ファイルは、書く内容が決まってから作る。空の資料を先に並べない
+- キャラクターと世界観の資料は、テンプレートをコピーして作る（[キャラクター](characters/_template.md)、[世界観](worldbuilding/_template.md)）
 
 ## 記入項目
 

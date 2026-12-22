@@ -58,4 +58,5 @@ CLAUDE.md          Claude Code 向けの指示とコーディング規約
 - [まだ決まらない案](docs/ideas.md)
 - [設定資料のまとめ方](docs/setting-docs.md)
 - [作業の流れ](docs/workflow.md)
+- [コードの設計方針](docs/architecture.md)
 - [設計判断の記録（ADR）](docs/adr/)

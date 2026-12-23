@@ -19,7 +19,7 @@ Ruby on Rails の設計思想を手本にする。
 | 状態とルール（進行フラグ、所持品、会話の進み具合、セーブする内容） | Rails の型（Model、Flow、View）に従う |
 | 移動と当たり判定、描画 | Unity のコンポーネントの作りに従う。無理に純粋な C# へ分けない |
 | 演出の再生 | Timeline と UniTask で書く。仕組みは #14 で決める |
-| 会話の文章 | #8 で選ぶシナリオ方式に従う |
+| 会話の文章 | Yarn Spinner の台本に書く（[ADR-0004](adr/0004-yarn-spinner-for-dialogue.md)） |
 
 Rails と前提が違う点に注意する。
 
@@ -89,4 +89,4 @@ Assets/_Project/Maps/
 
 - JSON で書き、`Assets/_Project/Data/` に置く
 - アイコンやプレハブなどのアセットは、名前（キー）で引く。引く仕組みと、読み込み時の検証は、最初に定義データを使う実装で作る
-- プレイヤーに見せる文章は定義データに直接書かず、文章のキーで引く（Rails の `t('items.potion.name')` と同じ形）。文章ファイルの形式は #8 で決める
+- プレイヤーに見せる文章は定義データに直接書かず、文章のキーで引く（Rails の `t('items.potion.name')` と同じ形）。文章ファイルの形式は未定（会話とシナリオの文章は [ADR-0004](adr/0004-yarn-spinner-for-dialogue.md) で Yarn Spinner に決めたが、この文章は含まない）

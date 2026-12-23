@@ -19,7 +19,7 @@ Ruby on Rails の設計思想を手本にする。
 | 状態とルール（進行フラグ、所持品、会話の進み具合、セーブする内容） | Rails の型（Model、Flow、View）に従う |
 | 移動と当たり判定、描画 | Unity のコンポーネントの作りに従う。無理に純粋な C# へ分けない |
 | 演出の再生 | Timeline と UniTask で書く。仕組みは #14 で決める |
-| 会話の文章 | #8 で選ぶシナリオ方式に従う |
+| 会話の文章 | Yarn Spinner の台本に書く（[ADR-0004](adr/0004-yarn-spinner-for-dialogue.md)） |
 
 Rails と前提が違う点に注意する。
 

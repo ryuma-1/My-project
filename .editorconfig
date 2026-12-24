@@ -1,0 +1,132 @@
+# エディタの書式と命名の設定。規約の全体は docs/coding-style.md を参照。
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+[*.{json,asmdef,asmref,yml,yaml}]
+indent_style = space
+indent_size = 2
+
+[*.cs]
+indent_style = space
+indent_size = 4
+
+# --- 波括弧と改行（Allman スタイル） ---
+csharp_new_line_before_open_brace = all
+csharp_new_line_before_else = true
+csharp_new_line_before_catch = true
+csharp_new_line_before_finally = true
+csharp_preserve_single_line_statements = true
+csharp_preserve_single_line_blocks = true
+# 中身が複数行にわたるときは波括弧を求める。条件と中身を別の行に分ける書き方は検出できない
+csharp_prefer_braces = when_multiline:warning
+
+# --- using ---
+dotnet_sort_system_directives_first = true
+dotnet_separate_import_directive_groups = false
+
+# --- 名前空間（Unity の C# 9 ではファイルスコープを使えない） ---
+csharp_style_namespace_declarations = block_scoped:warning
+
+# --- アクセス修飾子は省略しない ---
+dotnet_style_require_accessibility_modifiers = always:warning
+
+# --- readonly ---
+dotnet_style_readonly_field = true:warning
+
+# --- var は右辺で型が分かるときだけ ---
+csharp_style_var_when_type_is_apparent = true:warning
+csharp_style_var_for_built_in_types = false:warning
+csharp_style_var_elsewhere = false:warning
+
+# --- int や string はキーワードで書く ---
+dotnet_style_predefined_type_for_locals_parameters_members = true:warning
+dotnet_style_predefined_type_for_member_access = true:warning
+
+# --- this. は付けない ---
+dotnet_style_qualification_for_field = false:warning
+dotnet_style_qualification_for_property = false:warning
+dotnet_style_qualification_for_method = false:warning
+dotnet_style_qualification_for_event = false:warning
+
+# --- 命名 ---
+# 規則は上から順に当てはまるか調べられるので、狭いものを先に書く。
+
+dotnet_naming_rule.interfaces.symbols = interface_symbols
+dotnet_naming_rule.interfaces.style = i_prefix_pascal_case
+dotnet_naming_rule.interfaces.severity = warning
+
+dotnet_naming_rule.type_parameters.symbols = type_parameter_symbols
+dotnet_naming_rule.type_parameters.style = t_prefix_pascal_case
+dotnet_naming_rule.type_parameters.severity = warning
+
+dotnet_naming_rule.async_methods.symbols = async_method_symbols
+dotnet_naming_rule.async_methods.style = pascal_case_async_suffix
+dotnet_naming_rule.async_methods.severity = warning
+
+dotnet_naming_rule.constants.symbols = constant_symbols
+dotnet_naming_rule.constants.style = pascal_case
+dotnet_naming_rule.constants.severity = warning
+
+dotnet_naming_rule.static_readonly_fields.symbols = static_readonly_field_symbols
+dotnet_naming_rule.static_readonly_fields.style = pascal_case
+dotnet_naming_rule.static_readonly_fields.severity = warning
+
+dotnet_naming_rule.private_fields.symbols = private_field_symbols
+dotnet_naming_rule.private_fields.style = underscore_camel_case
+dotnet_naming_rule.private_fields.severity = warning
+
+dotnet_naming_rule.parameters_and_locals.symbols = parameter_and_local_symbols
+dotnet_naming_rule.parameters_and_locals.style = camel_case
+dotnet_naming_rule.parameters_and_locals.severity = warning
+
+dotnet_naming_rule.types_and_members.symbols = type_and_member_symbols
+dotnet_naming_rule.types_and_members.style = pascal_case
+dotnet_naming_rule.types_and_members.severity = warning
+
+dotnet_naming_symbols.interface_symbols.applicable_kinds = interface
+dotnet_naming_symbols.interface_symbols.applicable_accessibilities = *
+
+dotnet_naming_symbols.type_parameter_symbols.applicable_kinds = type_parameter
+dotnet_naming_symbols.type_parameter_symbols.applicable_accessibilities = *
+
+dotnet_naming_symbols.async_method_symbols.applicable_kinds = method
+dotnet_naming_symbols.async_method_symbols.applicable_accessibilities = *
+dotnet_naming_symbols.async_method_symbols.required_modifiers = async
+
+dotnet_naming_symbols.constant_symbols.applicable_kinds = field
+dotnet_naming_symbols.constant_symbols.applicable_accessibilities = *
+dotnet_naming_symbols.constant_symbols.required_modifiers = const
+
+dotnet_naming_symbols.static_readonly_field_symbols.applicable_kinds = field
+dotnet_naming_symbols.static_readonly_field_symbols.applicable_accessibilities = *
+dotnet_naming_symbols.static_readonly_field_symbols.required_modifiers = static, readonly
+
+dotnet_naming_symbols.private_field_symbols.applicable_kinds = field
+dotnet_naming_symbols.private_field_symbols.applicable_accessibilities = private
+
+dotnet_naming_symbols.parameter_and_local_symbols.applicable_kinds = parameter, local
+dotnet_naming_symbols.parameter_and_local_symbols.applicable_accessibilities = *
+
+dotnet_naming_symbols.type_and_member_symbols.applicable_kinds = namespace, class, struct, enum, delegate, method, local_function, property, event, field
+dotnet_naming_symbols.type_and_member_symbols.applicable_accessibilities = *
+
+dotnet_naming_style.pascal_case.capitalization = pascal_case
+
+dotnet_naming_style.camel_case.capitalization = camel_case
+
+dotnet_naming_style.underscore_camel_case.capitalization = camel_case
+dotnet_naming_style.underscore_camel_case.required_prefix = _
+
+dotnet_naming_style.i_prefix_pascal_case.capitalization = pascal_case
+dotnet_naming_style.i_prefix_pascal_case.required_prefix = I
+
+dotnet_naming_style.t_prefix_pascal_case.capitalization = pascal_case
+dotnet_naming_style.t_prefix_pascal_case.required_prefix = T
+
+dotnet_naming_style.pascal_case_async_suffix.capitalization = pascal_case
+dotnet_naming_style.pascal_case_async_suffix.required_suffix = Async

@@ -6,7 +6,7 @@ namespace Game.Tests
 {
     public class InputActionsTests
     {
-        static InputActionMap PlayerMap => InputSystem.actions.FindActionMap("Player", throwIfNotFound: true);
+        private static InputActionMap PlayerMap => InputSystem.actions.FindActionMap("Player", throwIfNotFound: true);
 
         [Test]
         public void PlayerマップはMoveInteractCancelMenuの4つだけを持つ()

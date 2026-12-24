@@ -1,8 +1,5 @@
-# 大きなファイルとシーンの扱い。判断の経緯は docs/adr/0005-git-lfs-for-heavy-assets-only.md
-#
-# LFS を使う環境では、clone ごとに一度、次を実行する。
-#   brew install git-lfs && git lfs install
-#   git config include.path ../.gitconfig
+# 大きなファイルとシーンの扱い。判断の経緯は docs/adr/0005-git-lfs-and-unityyamlmerge.md
+# clone ごとに一度、README の「動かし方」にある設定を実行する。
 
 # --- 通常の Git に入れる（LFS に入れない）バイナリ ---
 # ドット絵は 1 枚が数 KB〜数十 KB と小さく、版ごとに丸ごと残っても履歴はほとんど膨らまない。
@@ -13,7 +10,7 @@
 
 # --- LFS に入れる ---
 # 1 ファイルが数 MB 以上になり、差分を取れず版ごとに丸ごと履歴に残る。
-# まだ 1 つもコミットしていない今のうちに指定し、うっかり通常の Git に入るのを防ぐ。
+# 後から LFS に移すと履歴の書き換えが要るため、最初にコミットする前から指定しておく。
 # 音声（BGM と効果音。外注の納品物を想定）
 *.wav  filter=lfs diff=lfs merge=lfs -text
 *.aif  filter=lfs diff=lfs merge=lfs -text

@@ -1,0 +1,47 @@
+# 大きなファイルとシーンの扱い。判断の経緯は docs/adr/0005-git-lfs-and-unityyamlmerge.md
+# clone ごとに一度、README の「動かし方」にある設定を実行する。
+
+# --- 通常の Git に入れる（LFS に入れない）バイナリ ---
+# ドット絵は 1 枚が数 KB〜数十 KB と小さく、版ごとに丸ごと残っても履歴はほとんど膨らまない。
+# LFS に入れると、clone ごとに LFS の設定が要り、公開リポジトリでは他人の clone も通信量に数えられる。
+*.png      binary
+*.aseprite binary
+*.ase      binary
+
+# --- LFS に入れる ---
+# 1 ファイルが数 MB 以上になり、差分を取れず版ごとに丸ごと履歴に残る。
+# 後から LFS に移すと履歴の書き換えが要るため、最初にコミットする前から指定しておく。
+# 音声（BGM と効果音。外注の納品物を想定）
+*.wav  filter=lfs diff=lfs merge=lfs -text
+*.aif  filter=lfs diff=lfs merge=lfs -text
+*.aiff filter=lfs diff=lfs merge=lfs -text
+*.flac filter=lfs diff=lfs merge=lfs -text
+*.mp3  filter=lfs diff=lfs merge=lfs -text
+*.ogg  filter=lfs diff=lfs merge=lfs -text
+# 重ね合わせの画像
+*.psd  filter=lfs diff=lfs merge=lfs -text
+# 動画
+*.mp4  filter=lfs diff=lfs merge=lfs -text
+*.mov  filter=lfs diff=lfs merge=lfs -text
+*.webm filter=lfs diff=lfs merge=lfs -text
+# フォント（日本語のフォントは 1 ファイルが数 MB〜十数 MB になる）
+*.ttf  filter=lfs diff=lfs merge=lfs -text
+*.otf  filter=lfs diff=lfs merge=lfs -text
+
+# --- Unity の YAML は UnityYAMLMerge で混ぜる ---
+# 行単位で混ぜると、オブジェクト同士の ID の参照が壊れたり、衝突マーカーでシーンが開けなくなったりする。
+# ドライバーの中身はリポジトリ直下の .gitconfig にある。
+*.unity              merge=unityyamlmerge
+*.prefab             merge=unityyamlmerge
+*.asset              merge=unityyamlmerge
+*.mat                merge=unityyamlmerge
+*.anim               merge=unityyamlmerge
+*.controller         merge=unityyamlmerge
+*.overrideController merge=unityyamlmerge
+*.physicsMaterial2D  merge=unityyamlmerge
+*.spriteatlas        merge=unityyamlmerge
+*.mixer              merge=unityyamlmerge
+*.playable           merge=unityyamlmerge
+*.preset             merge=unityyamlmerge
+# ライトのベイク結果は Force Text でもバイナリで保存される
+LightingData.asset   binary

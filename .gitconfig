@@ -1,0 +1,8 @@
+# .gitattributes の merge=unityyamlmerge が使うドライバー。
+# clone ごとに一度、README の「動かし方」にある設定で読み込む。
+# Unity のバージョンを新しくしたら、パスのバージョン番号を直す。
+# Git が渡す一時ファイルには拡張子がなく、--force がないと Unity の YAML として扱われない。
+# -h はエラーのダイアログを出さない指定。--fallback none は、衝突したときに外部のマージツールを起動しない指定。
+[merge "unityyamlmerge"]
+	name = UnityYAMLMerge
+	driver = '/Applications/Unity/Hub/Editor/6000.3.11f1/Unity.app/Contents/Helpers/UnityYAMLMerge' merge -h -p --force --fallback none %O %B %A %A

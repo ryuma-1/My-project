@@ -21,10 +21,15 @@
 
 ## 動かし方
 
-必要なもの: Unity 6000.3.11f1、Git（UniTask と VContainer を Git から取得するため）
+必要なもの: Unity 6000.3.11f1、Git（UniTask と VContainer を Git から取得するため）、Git LFS
 
-1. リポジトリをクローンし、Unity Hub から開く
-2. `Assets/_Project/Scenes/Title.unity` を開いて再生する
+1. リポジトリをクローンし、リポジトリ直下で次を一度実行する（音声などを LFS で扱い、シーンを UnityYAMLMerge で混ぜるため。理由は [ADR-0005](docs/adr/0005-git-lfs-and-unityyamlmerge.md)）
+   ```bash
+   brew install git-lfs && git lfs install
+   git config include.path ../.gitconfig
+   ```
+2. Unity Hub から開く
+3. `Assets/_Project/Scenes/Title.unity` を開いて再生する
 
 | 操作 | キーボード | ゲームパッド |
 | --- | --- | --- |

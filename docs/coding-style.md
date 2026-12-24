@@ -59,3 +59,30 @@ C# のコードの名前の付け方と書き方の規約。コードの置き�
 
 - `int` や `string` などは、`Int32` や `String` ではなくキーワードで書く
 - コメントとドキュメントコメント（`/// <summary>`）は日本語で書く
+
+## キャンセル
+
+- `UniTask` を返すメソッドは、`CancellationToken` を最後の引数で受け取る。名前は `cancellationToken`、既定値は `default` にする
+
+  ```csharp
+  public async UniTask LoadAsync(string sceneName, CancellationToken cancellationToken = default)
+  ```
+
+- 受け取った `CancellationToken` は、中で呼ぶ非同期の処理にそのまま渡す
+- MonoBehaviour が自分の破棄と一緒に止める処理には、`destroyCancellationToken` を渡す（UniTask の `GetCancellationTokenOnDestroy()` は使わない）
+- 呼んだ側が消えても続けたい処理（シーンの読み込みなど）は、渡さずに既定値のまま呼ぶ
+
+## Unity の Object の null
+
+- Unity の Object（MonoBehaviour、GameObject、ScriptableObject など）は、破棄された後も `== null` が `true` になるよう上書きされている。`?.`、`??`、`??=`、`is null` はこの上書きを通らず、破棄済みの Object を null ではないと判定する
+- そのため、Unity の Object には `?.`、`??`、`??=`、`is null`、`is not null` を使わず、`== null` と `!= null` で比べる
+
+  ```csharp
+  if (_target != null)
+  {
+      _target.Play();
+  }
+  ```
+
+- `.editorconfig` ではこの誤用を検出できないので、レビューで確かめる
+- `[SerializeField]` の参照が設定されていないときの検出方法は〔未定〕（#12 で決める）

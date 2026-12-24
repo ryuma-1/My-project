@@ -6,12 +6,12 @@ using VContainer.Unity;
 
 namespace Game.Tests
 {
-    public class ProjectSetupTests
+    public sealed class ProjectSetupTests
     {
         [Test]
         public void ビルド設定のシーンはTitleとFieldの順に並ぶ()
         {
-            var paths = EditorBuildSettings.scenes.Where(s => s.enabled).Select(s => s.path).ToArray();
+            string[] paths = EditorBuildSettings.scenes.Where(s => s.enabled).Select(s => s.path).ToArray();
             Assert.That(paths, Is.EqualTo(new[]
             {
                 "Assets/_Project/Scenes/Title.unity",
@@ -22,7 +22,7 @@ namespace Game.Tests
         [Test]
         public void VContainerSettingsが事前読み込みされルートにRootLifetimeScopeが設定されている()
         {
-            var settings = PlayerSettings.GetPreloadedAssets().OfType<VContainerSettings>().SingleOrDefault();
+            VContainerSettings settings = PlayerSettings.GetPreloadedAssets().OfType<VContainerSettings>().SingleOrDefault();
             Assert.That(settings, Is.Not.Null);
             Assert.That(settings.RootLifetimeScope, Is.InstanceOf<RootLifetimeScope>());
         }

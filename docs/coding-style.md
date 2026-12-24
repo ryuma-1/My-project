@@ -9,7 +9,7 @@ C# のコードの名前の付け方と書き方の規約。コードの置き�
 
 | 対象 | 書き方 | 例 |
 | --- | --- | --- |
-| 名前空間 | `Scripts/Runtime/` の下は `Game.` + フォルダ名（asmdef の名前と同じ） | `Game.Field` |
+| 名前空間 | `Scripts/Runtime/` の下は `Game.` + フォルダ名 | `Game.Field` |
 | クラス、構造体、列挙型、デリゲート | PascalCase | `SceneLoader` |
 | インターフェース | `I` + PascalCase | `ISaveable` |
 | メソッド、ローカル関数、プロパティ、イベント | PascalCase | `LoadAsync`、`IsLoading` |
@@ -20,7 +20,7 @@ C# のコードの名前の付け方と書き方の規約。コードの置き�
 | 型引数 | `T` または `T` + PascalCase | `T`、`TValue` |
 
 - public と protected のフィールドは作らない。外に見せる値はプロパティにする
-- `UniTask` や `Task` を返すメソッドの名前は `Async` で終える（`LoadAsync`）
+- `UniTask` や `Task` を返すメソッドの名前は `Async` で終える（`LoadAsync`）。`.editorconfig` が警告するのは `async` を付けたメソッドだけなので、残りはレビューで確かめる
 - 役割の名前（`〇〇Flow`、`〇〇LifetimeScope`）は [architecture.md](architecture.md) の「役割」に従う
 - 略語も PascalCase の規則に従う（`HpGauge`、`UiRoot`。`HPGauge` にしない）
 - テストのメソッド名は、確かめる内容を日本語の文で書いてよい（`PlayerマップはMoveInteractCancelMenuの4つだけを持つ`）
@@ -45,7 +45,7 @@ C# のコードの名前の付け方と書き方の規約。コードの置き�
 - `using` は `System` 系を先に並べ、残りはアルファベット順にする。使わない `using` は消す
 - 1ファイルに型を1つ置き、ファイル名を型名と同じにする（Unity は MonoBehaviour と ScriptableObject のファイル名を型名と照らし合わせる）
 
-## 書き方
+## その他の決まり
 
 - アクセス修飾子は省略しない。既定と同じ `private` も書く
 - 継承させるつもりのないクラスには `sealed` を付ける

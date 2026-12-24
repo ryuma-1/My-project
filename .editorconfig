@@ -7,10 +7,6 @@ end_of_line = lf
 insert_final_newline = true
 trim_trailing_whitespace = true
 
-[*.{json,asmdef,asmref,yml,yaml}]
-indent_style = space
-indent_size = 2
-
 [*.cs]
 indent_style = space
 indent_size = 4
@@ -54,7 +50,6 @@ dotnet_style_qualification_for_method = false:warning
 dotnet_style_qualification_for_event = false:warning
 
 # --- 命名 ---
-# 規則は上から順に当てはまるか調べられるので、狭いものを先に書く。
 
 dotnet_naming_rule.interfaces.symbols = interface_symbols
 dotnet_naming_rule.interfaces.style = i_prefix_pascal_case

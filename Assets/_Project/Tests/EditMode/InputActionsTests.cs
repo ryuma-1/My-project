@@ -4,14 +4,14 @@ using UnityEngine.InputSystem;
 
 namespace Game.Tests
 {
-    public class InputActionsTests
+    public sealed class InputActionsTests
     {
         private static InputActionMap PlayerMap => InputSystem.actions.FindActionMap("Player", throwIfNotFound: true);
 
         [Test]
         public void PlayerマップはMoveInteractCancelMenuの4つだけを持つ()
         {
-            var names = PlayerMap.actions.Select(a => a.name).ToArray();
+            string[] names = PlayerMap.actions.Select(a => a.name).ToArray();
             Assert.That(names, Is.EqualTo(new[] { "Move", "Interact", "Cancel", "Menu" }));
         }
 
@@ -21,7 +21,7 @@ namespace Game.Tests
         [TestCase("Menu")]
         public void 各アクションはキーボードとゲームパッドの両方に割り当てられている(string actionName)
         {
-            var paths = PlayerMap.FindAction(actionName, throwIfNotFound: true)
+            string[] paths = PlayerMap.FindAction(actionName, throwIfNotFound: true)
                 .bindings.Where(b => !b.isComposite).Select(b => b.path).ToArray();
             Assert.That(paths, Has.Some.StartsWith("<Keyboard>"));
             Assert.That(paths, Has.Some.StartsWith("<Gamepad>"));

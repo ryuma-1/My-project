@@ -23,7 +23,7 @@ C# のコードの名前の付け方と書き方の規約。コードの置き�
 - `UniTask` や `Task` を返すメソッドの名前は `Async` で終える（`LoadAsync`）。`.editorconfig` が警告するのは `async` を付けたメソッドだけなので、残りはレビューで確かめる
 - 役割の名前（`〇〇Flow`、`〇〇LifetimeScope`）は [architecture.md](architecture.md) の「役割」に従う
 - 略語も PascalCase の規則に従う（`HpGauge`、`UiRoot`。`HPGauge` にしない）
-- テストのメソッド名は、確かめる内容を日本語の文で書いてよい（`PlayerマップはMoveInteractCancelMenuの4つだけを持つ`）
+- テストのメソッド名の形式は〔未定〕（#47 で決める）
 
 ## 書式
 

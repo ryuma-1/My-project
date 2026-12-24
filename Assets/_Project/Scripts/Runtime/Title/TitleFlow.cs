@@ -9,8 +9,8 @@ namespace Game.Title
     /// <summary>仮のタイトル画面: Interact で Field へ進む。</summary>
     public sealed class TitleFlow : ITickable
     {
-        readonly SceneLoader _sceneLoader;
-        readonly InputAction _interact;
+        private readonly SceneLoader _sceneLoader;
+        private readonly InputAction _interact;
 
         public TitleFlow(SceneLoader sceneLoader, InputActionAsset actions)
         {

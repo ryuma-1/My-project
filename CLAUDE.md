@@ -21,6 +21,7 @@ Single-context: one `GLOSSARY.md` and `docs/adr/` at the repo root. See `docs/ag
 ## Coding conventions (Unity)
 
 - Before writing code, read `docs/architecture.md`: roles (Model, Flow, View), where code and data go, one asmdef per screen, how parts communicate (direct calls via DI, R3 observables exposed by Models for change notifications), and JSON definition data.
+- Follow `docs/coding-style.md` for naming and formatting (`_camelCase` private fields, explicit `private`, Allman braces). `.editorconfig` enforces most of it in the IDE.
 - No coroutines. Write async code with UniTask. (`[UnityTest]` requires `IEnumerator`; wrap the body with `UniTask.ToCoroutine` there.)
 - No `async void`.
 - Return failures that callers are expected to handle as a Result type, not exceptions.

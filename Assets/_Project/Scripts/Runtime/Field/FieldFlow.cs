@@ -9,8 +9,8 @@ namespace Game.Field
     /// <summary>仮のフィールド: Cancel で Title へ戻る。</summary>
     public sealed class FieldFlow : ITickable
     {
-        readonly SceneLoader _sceneLoader;
-        readonly InputAction _cancel;
+        private readonly SceneLoader _sceneLoader;
+        private readonly InputAction _cancel;
 
         public FieldFlow(SceneLoader sceneLoader, InputActionAsset actions)
         {

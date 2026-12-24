@@ -7,7 +7,7 @@ namespace Game.Core
     /// <summary>シーンを丸ごと入れ替える。シーンをまたいで残すものはルート LifetimeScope に置く。</summary>
     public sealed class SceneLoader
     {
-        bool _isLoading;
+        private bool _isLoading;
 
         public async UniTask LoadAsync(string sceneName, CancellationToken cancellationToken = default)
         {

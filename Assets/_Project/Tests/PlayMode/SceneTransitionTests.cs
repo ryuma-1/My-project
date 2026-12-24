@@ -10,14 +10,14 @@ using VContainer.Unity;
 
 namespace Game.Tests
 {
-    public class SceneTransitionTests
+    public sealed class SceneTransitionTests
     {
         // UnityTest は IEnumerator を要求するため、UniTask.ToCoroutine で async の本体を包む。
         [UnityTest]
         public IEnumerator TitleからFieldへ切り替えてもルートスコープは残る() => UniTask.ToCoroutine(async () =>
         {
             await SceneManager.LoadSceneAsync(SceneNames.Title).ToUniTask();
-            var root = Object.FindAnyObjectByType<RootLifetimeScope>();
+            RootLifetimeScope root = Object.FindAnyObjectByType<RootLifetimeScope>();
             Assert.That(root, Is.Not.Null, "ルート LifetimeScope が生成されていない");
 
             await root.Container.Resolve<SceneLoader>().LoadAsync(SceneNames.Field);

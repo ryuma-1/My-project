@@ -8,7 +8,7 @@
 | --- | --- | --- |
 | `docs/characters/` | 登場人物 | 1人1ファイル |
 | `docs/worldbuilding/` | 歴史、社会、魔法と技術、地域や地名など | 1テーマ（または1地域）1ファイル |
-| `docs/story/` | あらすじ、章構成、演出 | #4 で物語の骨組みを決めるときに決める |
+| `docs/story/` | あらすじ、章構成、演出 | あらすじは `synopsis.md`、章構成は `chapters.md` にまとめる |
 
 - ファイル名は英語の小文字とハイフンにする（例: `protagonist.md`、`magic-and-technology.md`）
 - キャラクターと世界観の資料は、テンプレートをコピーして作る（[キャラクター](characters/_template.md)、[世界観](worldbuilding/_template.md)）

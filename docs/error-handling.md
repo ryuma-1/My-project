@@ -89,7 +89,7 @@
   | `.Forget()` した UniTask | `.Forget()` に渡した例外の受け取り先（`CLAUDE.md` の決まりで `Debug.LogException` などを必ず付ける） |
   | MonoBehaviour の `Update`、UI のコールバックなど | Unity。その呼び出しだけを中断してログに出す |
 
-- VContainer の受け止め先は `builder.RegisterEntryPointExceptionHandler` で差し替えられるが、スコープごとに決まり、親のスコープの登録は子に届かない。差し替えるときは、各画面の LifetimeScope で同じものを登録する。差し替えるかどうか（例外が起きたらオートセーブを止める、ログをファイルに残す、など）は〔未定〕
+- VContainer の受け止め先は `builder.RegisterEntryPointExceptionHandler` で差し替えられるが、スコープごとに決まり、親のスコープの登録は子に届かない。差し替えるときは、各画面の LifetimeScope で同じものを登録する。差し替えるかどうか（例外が起きたらオートセーブを止める、ログをファイルに残す、など）は〔未定〕（#60 で決める）
 
 ## Result の型
 

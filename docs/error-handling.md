@@ -23,7 +23,7 @@
   ```
 
 - 「使えるか」を答えるだけの問い合わせ（`CanUse` など）は失敗ではないので、`bool` で返してよい。ボタンを押せるかどうかの表示などに使う
-- .NET や Unity の API（`Dictionary.TryGetValue`、例外を投げる `File.ReadAllText` など）は、メソッドの中で使ってよい。外に返すときに `Result` に包む
+- .NET や Unity の API（`Dictionary.TryGetValue`、例外を投げる `File.ReadAllTextAsync` など）は、メソッドの中で使ってよい。外に返すときに `Result` に包む
 
 ### 失敗の理由は処理ごとの enum にする
 
@@ -74,7 +74,7 @@
   {
       json = await File.ReadAllTextAsync(path, cancellationToken);
   }
-  catch (FileNotFoundException)
+  catch (Exception e) when (e is FileNotFoundException or DirectoryNotFoundException)
   {
       return Result<SaveData, LoadSaveError>.Err(LoadSaveError.NotFound);
   }

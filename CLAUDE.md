@@ -24,7 +24,7 @@ Single-context: one `GLOSSARY.md` and `docs/adr/` at the repo root. See `docs/ag
 - Follow `docs/coding-style.md` for naming and formatting (`_camelCase` private fields, explicit `private`, Allman braces). `.editorconfig` enforces most of it in the IDE.
 - No coroutines. Write async code with UniTask. (`[UnityTest]` requires `IEnumerator`; wrap the body with `UniTask.ToCoroutine` there.)
 - No `async void`.
-- Return failures that callers are expected to handle as a Result type, not exceptions.
+- Return failures that callers are expected to handle as `Result<TValue, TError>` / `Result<TError>` with a per-operation error enum, not exceptions, `TryXxx`, or null. Throw exceptions only for bugs and broken data. See `docs/error-handling.md`.
 - Every `.Forget()` gets an exception handler, e.g. `.Forget(Debug.LogException)`.
 - Dependency injection uses VContainer. Things that must survive scene changes are registered in `RootLifetimeScope` (created via `VContainerSettings`); each scene has its own child `LifetimeScope`.
 - Project assets live under `Assets/_Project/`.

@@ -43,7 +43,7 @@ C# のコードの名前の付け方と書き方の規約。コードの置き�
 
 - 名前空間はブロックで書く（Unity の C# 9 ではファイルスコープの名前空間を使えない）
 - `using` は `System` 系を先に並べ、残りはアルファベット順にする。使わない `using` は消す
-- 1ファイルに型を1つ置き、ファイル名を型名と同じにする（Unity は MonoBehaviour と ScriptableObject のファイル名を型名と照らし合わせる）
+- 1ファイルに型を1つ置き、ファイル名を型名と同じにする（Unity は MonoBehaviour と ScriptableObject のファイル名を型名と照らし合わせる）。型引数の数だけが違う同名の型（`Result<TValue, TError>` と `Result<TError>`）のファイル名は [error-handling.md](error-handling.md) に従う
 
 ## その他の決まり
 

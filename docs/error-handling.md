@@ -44,7 +44,7 @@
 
 ### 受け取り方
 
-- 値を使うときは `TryGetValue` で取り出し、失敗したときは `Error` で分岐する
+- 値は `TryGetValue` で、失敗の理由は `TryGetError` で取り出す（Rust の `if let Ok(value)`、`if let Err(error)` と同じ考え方）
 
   ```csharp
   Result<SaveData, LoadSaveError> result = await _saveStore.LoadAsync(cancellationToken);
@@ -53,14 +53,14 @@
       _progress.Restore(data);
       await _sceneLoader.LoadAsync(SceneNames.Field, cancellationToken);
   }
-  else
+  else if (result.TryGetError(out LoadSaveError error))
   {
-      _view.ShowLoadError(result.Error);
+      _view.ShowLoadError(error);
   }
   ```
 
-- 失敗の側の分岐（上の `else`）を書いたかどうかは、コンパイラでは分からないので、レビューで確かめる
-- `Match` は、両方の分岐で値を作るとき（表示する文章を選ぶなど）に使ってよい。外の変数やフィールドを使うラムダは呼ぶたびにメモリを確保するので、毎フレーム動く処理では使わない
+- 失敗の側の分岐（上の `else if`）を書いたかどうかは、コンパイラでは分からないので、レビューで確かめる
+- `Match` は、両方の分岐で値を作るとき（表示する文章を選ぶなど）に使ってよい。ラムダの中では `await` を書けないので、非同期の処理を続けるときは `TryGetValue` と `TryGetError` で書く
 - `Unwrap` は、テストと、失敗しないことが確かな場所でだけ使う
 
 ## 例外は誤りにだけ使う
@@ -85,12 +85,12 @@
 
 ## Result の型
 
-`Game.Core` に、型を2つ置く。どちらも `readonly struct` で、成功か失敗のどちらか一方だけを持つ。
+型を2つ置く。どちらも `readonly struct` で、成功か失敗のどちらか一方だけを持つ。置くアセンブリは〔未定〕（Model からも参照できる場所が要る。型を追加する Issue で、[architecture.md](architecture.md) と一緒に決める）。
 
 | 型 | 使う場面 | ファイル |
 | --- | --- | --- |
-| `Result<TValue, TError>` | 成功したときに値を返す | `Core/Result.cs` |
-| `Result<TError>` | 成功したときに返す値がない | `Core/ResultOfTError.cs` |
+| `Result<TValue, TError>` | 成功したときに値を返す | `Result.cs` |
+| `Result<TError>` | 成功したときに返す値がない | `ResultOfTError.cs` |
 
 型引数の数だけが違う同名の型なので、ファイル名だけ「型名と同じ」の規約（[coding-style.md](coding-style.md)）の例外にする。
 
@@ -102,7 +102,7 @@
 | `Err(TError error)` | ○ | ○ | 失敗を作る |
 | `IsOk`、`IsErr` | ○ | ○ | 成功か失敗か |
 | `TryGetValue(out TValue value)` | ○ | なし | 成功なら値を入れて `true` を返す |
-| `Error` | ○ | ○ | 失敗の理由。成功のときに読むと `InvalidOperationException` |
+| `TryGetError(out TError error)` | ○ | ○ | 失敗なら理由を入れて `true` を返す |
 | `Match(onOk, onErr)` | ○ | ○ | 成功か失敗かで関数を選んで呼び、その戻り値を返す |
 | `Map(mapper)` | ○ | なし | 成功のときだけ値を変換する |
 | `MapErr(mapper)` | ○ | ○ | 失敗のときだけ理由を変換する |

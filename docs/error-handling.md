@@ -7,7 +7,7 @@
 | 失敗 | 例 | 返し方 |
 | --- | --- | --- |
 | 想定内の失敗 | セーブデータがない、壊れている。アイテムが足りない。キーで引いて見つからない | `Result` で返す |
-| プログラムやデータの誤り | 使えないアイテムで `Use` を呼んだ。定義データに必要なキーがない。参照が設定されていない | 例外を投げて止める |
+| プログラムやデータの誤り | 使い道のないアイテム（大事なものなど）で `Use` を呼んだ。定義データに必要なキーがない。参照が設定されていない | 例外を投げて止める |
 | キャンセル | `CancellationToken` で止められた | `OperationCanceledException` のまま流す |
 
 - 想定内の失敗とは、ゲームの中で普通に起こり、呼び出し側が分岐して扱う結果を指す
@@ -81,7 +81,15 @@
   ```
 
 - `OperationCanceledException` は Result に変えず、catch したら投げ直す
-- `.Forget()` には例外の受け取り先を付ける（`CLAUDE.md` の決まり）。誤りの例外は、そこでログに出る
+- 誤りの例外は catch せず、次の受け止め先に任せる。どれも既定でログに出す
+
+  | 例外が起きる場所 | 受け止め先 |
+  | --- | --- |
+  | `RegisterEntryPoint` で登録したクラスの `Start`、`Tick`、`StartAsync` など | VContainer。既定では `Debug.LogException` に渡す |
+  | `.Forget()` した UniTask | `.Forget()` に渡した例外の受け取り先（`CLAUDE.md` の決まりで `Debug.LogException` などを必ず付ける） |
+  | MonoBehaviour の `Update`、UI のコールバックなど | Unity。その呼び出しだけを中断してログに出す |
+
+- VContainer の受け止め先は `builder.RegisterEntryPointExceptionHandler` で差し替えられるが、スコープごとに決まり、親のスコープの登録は子に届かない。差し替えるときは、各画面の LifetimeScope で同じものを登録する。差し替えるかどうか（例外が起きたらオートセーブを止める、ログをファイルに残す、など）は〔未定〕
 
 ## Result の型
 

@@ -89,4 +89,4 @@ Assets/_Project/Maps/
 
 - JSON で書き、`Assets/_Project/Data/` に置く
 - アイコンやプレハブなどのアセットは、名前（キー）で引く。引く仕組みと、読み込み時の検証は、最初に定義データを使う実装で作る
-- プレイヤーに見せる文章は定義データに直接書かず、文章のキーで引く（Rails の `t('items.potion.name')` と同じ形）。文章ファイルの形式は未定（会話とシナリオの文章は [ADR-0004](adr/0004-yarn-spinner-for-dialogue.md) で Yarn Spinner に決めたが、この文章は含まない）
+- プレイヤーに見せる文章は定義データに直接書かず、文章のキーで引く（Rails の `t('items.potion.name')` と同じ形）。文章ファイルの形式は〔未定〕（会話とシナリオの文章は [ADR-0004](adr/0004-yarn-spinner-for-dialogue.md) で Yarn Spinner に決めたが、この文章は含まない）

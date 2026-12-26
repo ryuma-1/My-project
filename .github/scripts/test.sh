@@ -45,6 +45,22 @@ expect()
     rm -rf "$repo"
 }
 
+# 失敗し、出力に $3 を含むことを確かめる。$1: テスト名, $2: スクリプト名
+expect_output()
+{
+    local output
+    output="$(cd "$repo" && "$scripts_dir/$2" 2>&1)" && { echo "NG: $1 (成功してしまった)"; failures=$((failures + 1)); rm -rf "$repo"; return; }
+    if grep -qF -- "$3" <<< "$output"
+    then
+        echo "ok: $1"
+    else
+        echo "NG: $1 (出力に $3 がない)"
+        echo "$output" | sed 's/^/    /'
+        failures=$((failures + 1))
+    fi
+    rm -rf "$repo"
+}
+
 # --- check-lfs.sh ---
 
 new_repo
@@ -81,6 +97,25 @@ stage Assets/_Project/Hero.cs 'class Hero {}'
 stage Assets/_Project/Hero.cs.meta 'guid: b'
 stage Packages/manifest.json '{}'
 expect pass "Assets/ の下がすべて対になっていれば成功する" check-meta.sh
+
+new_repo
+stage Packages/manifest.json '{}'
+expect pass "Assets/ の下に何もなければ成功する" check-meta.sh
+
+new_repo
+stage Assets/Hero.cs 'class Hero {}'
+expect_output ".meta が 1 つもなくても、足りないものを示して失敗する" check-meta.sh 'Assets/Hero.cs'
+
+new_repo
+stage Assets/音.wav.meta 'guid: a'
+stage Assets/音.wav "$lfs_pointer"
+expect pass "日本語の名前でも対になっていれば成功する" check-meta.sh
+
+new_repo
+stage Assets/.gitkeep ''
+stage Assets/Samples~/Demo.cs 'class Demo {}'
+stage Assets/Hero.cs.tmp 'tmp'
+expect pass "Unity が .meta を作らないもの（. で始まる、~ で終わる、.tmp）は求めない" check-meta.sh
 
 if [ $failures -ne 0 ]
 then

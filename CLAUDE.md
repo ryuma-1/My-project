@@ -28,3 +28,7 @@ Single-context: one `GLOSSARY.md` and `docs/adr/` at the repo root. See `docs/ag
 - Every `.Forget()` gets an exception handler, e.g. `.Forget(Debug.LogException)`.
 - Dependency injection uses VContainer. Things that must survive scene changes are registered in `RootLifetimeScope` (created via `VContainerSettings`); each scene has its own child `LifetimeScope`.
 - Project assets live under `Assets/_Project/`.
+
+## Unity Editor access
+
+To read the Editor console, run EditMode tests, or check compile errors, use the `unity-editor-mcp` MCP server (Unity CLI). Setup and tool names: `docs/unity-mcp.md`.

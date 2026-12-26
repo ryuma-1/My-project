@@ -89,6 +89,7 @@ Bash から CLI を直接呼ぶ方法もある。`unity recompile` はコンパ�
 | 確認済み（ローカル） | `--exclude-annotations destructive` で外れるツールには `capture_*`（画面の撮影）、`console_clear`、`script_eval`、`script_run` も含まれる | 2026-12-26 に除外前後の `tools/list` を比較 |
 | 確認済み（ローカル） | `.mcp.json`（`unity mcp --exclude-annotations destructive`）経由で、Claude Code から `console_get` でログを取り、`test_run` で EditMode テスト 11 件の結果（各テストの fullName、status、message、stackTrace）を受け取れた。`console_status` は `groundTruth.compilationFailed` と `compiling` を返す。`--project-path` なしでも、リポジトリ直下から起動すればエディタが見つかる | 2026-12-26 に MCP の JSON-RPC と `claude -p --mcp-config .mcp.json` で確認 |
 | 確認済み（ローカル） | `--tools` に名前を並べると、そのツールだけが公開される（95 個を指定し、`tools/list` が同じ 95 個を返した）。CLI 1.0.1 には `unity eval` がなく（`unknown command 'eval'`）、Bash からの C# 実行は `unity command script eval` / `script run`（別名 `cmd`）。`.claude/settings.json` の `Bash(unity command *)` の deny で、Claude Code からの実行が拒否された | 2026-12-26 にローカルと `claude -p` で確認 |
+| 確認済み（ローカル） | CLI を 1.0.1 から 1.4.0 に更新しても、エディタのコマンド 190 個の名前は変わらず、`--tools` の 95 個がそのまま公開された。`console_status`、`test_run`（11 件すべて Passed）、`script_recompile` も動いた | 2026-12-26 に `unity commands` と `claude -p --mcp-config .mcp.json` で確認 |
 | 未検証 | テストが失敗したときの `test_run` の応答 | 実行していない |
 | 未検証 | `unity mcp` がツール呼び出しごとにテレメトリを送るか。MCP 接続に `unity auth login` が必要か。1.4.0 のリリースノートの内容 | 公式に記載が見つからない |
 | 未検証 | Funplay・emeryporter が Unity 6.3 で動くか。Coplay と AI Assistant の衝突がこの版でも起きるか | 実機で確認していない |

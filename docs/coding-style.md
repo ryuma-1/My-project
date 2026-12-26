@@ -23,7 +23,7 @@ C# のコードの名前の付け方と書き方の規約。コードの置き�
 - `UniTask` や `Task` を返すメソッドの名前は `Async` で終える（`LoadAsync`）。`.editorconfig` が警告するのは `async` を付けたメソッドだけなので、残りはレビューで確かめる
 - 役割の名前（`〇〇Flow`、`〇〇LifetimeScope`）は [architecture.md](architecture.md) の「役割」に従う
 - 略語も PascalCase の規則に従う（`HpGauge`、`UiRoot`。`HPGauge` にしない）
-- テストのメソッド名の形式は〔未定〕（#47 で決める）
+- テストのメソッド名は「テスト」の節に従う
 
 ## 書式
 
@@ -86,3 +86,83 @@ C# のコードの名前の付け方と書き方の規約。コードの置き�
 
 - `.editorconfig` ではこの誤用を検出できないので、レビューで確かめる
 - `[SerializeField]` の参照が設定されていないときの検出方法は〔未定〕（#12 で決める）
+
+## テスト
+
+### 1つのテストで確かめること
+
+- 1つのテストで確かめる振る舞いは1つにする。失敗したテストの名前だけで、何が壊れたかが分かるようにするため
+- Assert も原則1つにする。最初に失敗した Assert でテストが止まり、後ろの Assert は結果が出ないため（このプロジェクトの NUnit は Unity 版の 3.5 系で、失敗をまとめて出す `Assert.Multiple` がない）
+- 1つの振る舞いを確かめるのに Assert が複数要るときは、複数書いてよい。そのときは次のようにする
+  - まとめて比べられるものは、1つの Assert にまとめる（座標は `x` と `y` を別々に比べず、`Vector2` のまま `Is.EqualTo` で比べる）。失敗したときに、全体の期待値と実際の値が表示されるため
+  - まとめられないときは、各 Assert にメッセージを付け、どれで落ちたかを区別できるようにする
+- 続きを実行するための前提を確かめる Assert（「ルート LifetimeScope が生成されている」など）も、増やしてよい
+- 別々の理由で壊れうる確認は、テストを分ける（キーボードの割り当てとゲームパッドの割り当ては、片方だけが壊れることがあるので、別のテストにする）
+
+### メソッド名
+
+- `対象_条件_結果` の形式で、英語の PascalCase で書く
+  - 対象: 確かめるメソッド、プロパティ、アセットや設定の名前（`LoadAsync`、`PlayerMap`）
+  - 条件: 入力や前提の状態（`TitleToField`）
+  - 結果: 期待する結果を、三人称単数の動詞で始めて書く（`KeepsRootScope`、`HasKeyboardBinding`）
+- 条件がない（いつでも成り立つ）ときは、`対象_結果` にしてよい（`PlayerMap_HasOnlyMoveInteractCancelMenu`）
+
+### ドキュメントコメント
+
+- すべてのテストメソッドに、日本語の `/// <summary>` で、条件と期待する結果を書く
+- 引数を取るテスト（`[TestCase]`）には、`<param>` で引数の意味を書く
+
+```csharp
+/// <summary>Player マップは Move、Interact、Cancel、Menu の4つのアクションだけを、この順に持つ。</summary>
+[Test]
+public void PlayerMap_HasOnlyMoveInteractCancelMenu()
+```
+
+### アサートの書き方
+
+- 制約の書き方（`Assert.That(実際の値, Is.EqualTo(期待値))`）で書く。`Assert.AreEqual` や `Assert.IsTrue` などの従来の書き方は使わない
+- 理由: 失敗したときに期待した内容と実際の値が表示される。期待値と実際の値の順番を取り違えにくい。NUnit の新しい機能は制約の書き方にだけ加わる
+- 例外が投げられることを確かめるときも、`Assert.ThrowsAsync` は使わず、`try` / `catch` で書く。`Assert.ThrowsAsync` はメインスレッドを止めて待つので、エディターが固まることがあると Unity が注意しているため
+
+### アサートのメッセージ
+
+- 失敗したときの既定の出力で何が壊れたか分からない Assert にだけ、日本語のメッセージを付ける。null の確認（`Is.Not.Null`）、真偽値（`Is.True`）、同じインスタンスかどうか（`Is.SameAs`）など
+- `Is.EqualTo` や `Has.Some` のように期待値と実際の値が出る Assert には付けない
+
+### 準備
+
+- 準備は各テストの中に書く。何を準備したかがテストを読むだけで分かり、テストどうしが状態を共有しないようにするため
+- 複数のテストで同じ準備をするときは、private の補助メソッドにまとめ、各テストの最初で呼ぶ。準備で得たものは、フィールドではなく戻り値で受け取る
+- `[SetUp]`、`[UnitySetUp]`、`[OneTimeSetUp]`、`[UnityOneTimeSetUp]` で準備を共有しない
+- 後片付けは `[TearDown]` に書く。テストの最後に書くと、Assert が失敗したときに実行されないため
+
+### 非同期のテスト
+
+- 非同期の処理を待つテストは、`async Task` を返す `[Test]` で書き、UniTask を返す処理はそのまま `await` する
+- `async void` や `UniTask` を返すテストは書かない。`async void` は実行されず、`UniTask` を返すテストは例外で失敗する
+- `[UnityTest]`（`IEnumerator` を返すテスト）は、Unity の yield 命令（`EnterPlayMode`、`ExitPlayMode`、ドメインリロードなど）を待つときだけ使う。そのときは本体を `UniTask.ToCoroutine` で包む
+- Unity Test Framework は、`OperationCanceledException` で終わった `async Task` のテストを成功と報告する。最後の Assert まで進んでいなくても成功になるので、キャンセルしうる処理を待つテストでは、`OperationCanceledException` を捕まえて `Assert.Fail` にする
+
+  ```csharp
+  try
+  {
+      await dialogue.PlayAsync();
+  }
+  catch (OperationCanceledException e)
+  {
+      Assert.Fail($"想定外のキャンセル: {e}");
+  }
+  ```
+
+- タイムアウトしたテストは失敗と記録されるが、待っていた処理は止まらずに動き続ける。タイムアウトしたテストの後に続くテストの失敗は、その処理に巻き込まれたものの場合がある
+
+```csharp
+/// <summary>Title から Field へ切り替えた後も、ルート LifetimeScope が同じインスタンスのまま残る。</summary>
+[Test]
+public async Task LoadAsync_TitleToField_KeepsRootScope()
+{
+    RootLifetimeScope root = await LoadFieldFromTitleAsync();
+
+    Assert.That(Object.FindAnyObjectByType<RootLifetimeScope>(), Is.SameAs(root), "ルート LifetimeScope が切り替えの前と別のインスタンスになっている");
+}
+```

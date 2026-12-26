@@ -23,7 +23,7 @@ C# のコードの名前の付け方と書き方の規約。コードの置き�
 - `UniTask` や `Task` を返すメソッドの名前は `Async` で終える（`LoadAsync`）。`.editorconfig` が警告するのは `async` を付けたメソッドだけなので、残りはレビューで確かめる
 - 役割の名前（`〇〇Flow`、`〇〇LifetimeScope`）は [architecture.md](architecture.md) の「役割」に従う
 - 略語も PascalCase の規則に従う（`HpGauge`、`UiRoot`。`HPGauge` にしない）
-- テストのメソッド名の形式は〔未定〕（#47 で決める）
+- テストのメソッド名は「テスト」の節に従う
 
 ## 書式
 
@@ -86,3 +86,40 @@ C# のコードの名前の付け方と書き方の規約。コードの置き�
 
 - `.editorconfig` ではこの誤用を検出できないので、レビューで確かめる
 - `[SerializeField]` の参照が設定されていないときの検出方法は〔未定〕（#12 で決める）
+
+## テスト
+
+### 1つのテストで確かめること
+
+- 1つのテストで確かめる振る舞いは1つにし、Assert も原則1つにする。失敗したテストの名前だけで、何が壊れたかが分かるようにするため
+- 続きを実行するための前提を確かめる Assert（「ルート LifetimeScope が生成されている」など）は、例外として増やしてよい
+- 1つの対象の複数の面（キーボードとゲームパッドの割り当てなど）も、テストを分ける。このプロジェクトの NUnit（Unity 版の 3.5 系）には `Assert.Multiple` がなく、最初に失敗した Assert でテストが止まるため
+
+### メソッド名
+
+- `対象_条件_結果` の形式で、英語の PascalCase で書く
+  - 対象: 確かめるメソッド、プロパティ、アセットや設定の名前（`LoadAsync`、`PlayerMap`）
+  - 条件: 入力や前提の状態（`TitleToField`）
+  - 結果: 期待する結果を、三人称単数の動詞で始めて書く（`KeepsRootScope`、`HasKeyboardBinding`）
+- 条件がない（いつでも成り立つ）ときは、`対象_結果` にしてよい（`PlayerMap_HasOnlyMoveInteractCancelMenu`）
+
+### ドキュメントコメント
+
+- すべてのテストメソッドに、日本語の `/// <summary>` で、条件と期待する結果を書く
+- 引数を取るテスト（`[TestCase]`）には、`<param>` で引数の意味を書く
+
+```csharp
+/// <summary>Title から Field へ切り替えた後も、ルート LifetimeScope が同じインスタンスのまま残る。</summary>
+[Test]
+public void LoadAsync_TitleToField_KeepsRootScope()
+```
+
+### アサートのメッセージ
+
+- 失敗したときの既定の出力で何が壊れたか分からない Assert にだけ、日本語のメッセージを付ける。null の確認（`Is.Not.Null`）、真偽値（`Is.True`）、同じインスタンスかどうか（`Is.SameAs`）など
+- `Is.EqualTo` や `Has.Some` のように期待値と実際の値が出る Assert には付けない
+
+### 準備
+
+- 準備はテストごとに行う（`[SetUp]`、`[UnitySetUp]`）。テストどうしが状態を共有せず、どれか1つだけを実行しても、どの順に実行しても結果が変わらないようにする
+- `[OneTimeSetUp]`、`[UnityOneTimeSetUp]` は、準備が重く、テストが状態を読むだけのときに限って使う

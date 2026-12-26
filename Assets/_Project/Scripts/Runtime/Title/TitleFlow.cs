@@ -18,6 +18,7 @@ namespace Game.Title
             _interact = actions.FindAction("Player/Interact", throwIfNotFound: true);
         }
 
+        /// <inheritdoc/>
         public void Tick()
         {
             if (_interact.WasPressedThisFrame())

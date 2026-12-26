@@ -9,6 +9,8 @@ namespace Game.Core
     {
         private bool _isLoading;
 
+        /// <summary>指定したシーンを読み込み、今のシーンと入れ替える。読み込み中に呼ばれたときは何もしないで戻る。</summary>
+        /// <param name="sceneName">読み込むシーンの名前。<see cref="SceneNames"/> の定数を渡す。</param>
         public async UniTask LoadAsync(string sceneName, CancellationToken cancellationToken = default)
         {
             if (_isLoading) return;

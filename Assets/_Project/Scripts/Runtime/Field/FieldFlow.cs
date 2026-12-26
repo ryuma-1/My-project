@@ -18,6 +18,7 @@ namespace Game.Field
             _cancel = actions.FindAction("Player/Cancel", throwIfNotFound: true);
         }
 
+        /// <inheritdoc/>
         public void Tick()
         {
             if (_cancel.WasPressedThisFrame())

@@ -12,12 +12,16 @@ namespace Game.Title
         private readonly SceneLoader _sceneLoader;
         private readonly InputAction _interact;
 
+        /// <summary>VContainer が依存を渡して生成する。</summary>
+        /// <param name="sceneLoader">Field へ切り替えるのに使う。</param>
+        /// <param name="actions">Interact のアクションを取り出す入力アセット。</param>
         public TitleFlow(SceneLoader sceneLoader, InputActionAsset actions)
         {
             _sceneLoader = sceneLoader;
             _interact = actions.FindAction("Player/Interact", throwIfNotFound: true);
         }
 
+        /// <inheritdoc/>
         public void Tick()
         {
             if (_interact.WasPressedThisFrame())

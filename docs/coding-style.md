@@ -58,7 +58,90 @@ C# のコードの名前の付け方と書き方の規約。コードの置き�
   ```
 
 - `int` や `string` などは、`Int32` や `String` ではなくキーワードで書く
+
+## コメント
+
 - コメントとドキュメントコメント（`/// <summary>`）は日本語で書く
+
+### コード中のコメント
+
+- コードを読んでも分からないこと（そう書いた理由、守るべき制約、不具合や仕様の回避策）だけを書く。処理を言い換えただけのコメントは書かない
+
+  ```csharp
+  // 悪い例: 処理の言い換え
+  // 読み込み中なら戻る
+  if (_isLoading) return;
+
+  // 良い例: そう書いた理由
+  // 破棄済みの Object を null と判定させるため、?. ではなく != null で比べる
+  if (_target != null)
+  {
+      _target.Play();
+  }
+  ```
+
+- コメントアウトしたコードは残さない。前の状態は Git の履歴で見る
+- 後でする作業は `// TODO(#Issue番号): 内容` の形で書く。Issue のない TODO は書かない
+
+### ドキュメントコメントを付ける対象
+
+- public と protected の型とメンバー（メソッド、コンストラクター、プロパティ、イベント、定数）には、例外なく付ける。外から使う人が中身を読まずに使い方を知れるようにするため。また、付け忘れの警告（後述）が出たら必ず書き漏らしだと分かるようにするため
+- 名前だけで意味が分かる定数や、VContainer だけが呼ぶコンストラクターにも付ける
+- private と internal のものには付けなくてよい。名前と、必要ならコード中のコメントで伝える
+- インターフェースの実装と `override` には `/// <inheritdoc/>` を付ける。元のメソッドの説明に足すことがあるときは、代わりに `<summary>` を書く
+- テストメソッドは「テスト」の節の「ドキュメントコメント」に従う
+
+### ドキュメントコメントに書く項目
+
+| 項目 | 付ける対象 | 書くこと |
+| --- | --- | --- |
+| `<summary>` | すべて | 何をするか、何を表すか。呼ぶ人が知っておくべき振る舞い（何もしないで戻る条件など） |
+| `<param>` | 引数を取るメソッドとコンストラクターのすべての引数（`cancellationToken` を含む） | 引数の意味。受け付ける値に条件があれば、それも書く |
+| `<typeparam>` | 型引数を持つ型とメソッド | 型引数の意味 |
+| `<returns>` | 値を返すメソッド（`UniTask<T>` を含む） | 返す値の意味。`Result` を返すときは、成功したときの値と、失敗したときに返すエラーの種類 |
+
+- `void` と `UniTask`（値を持たない）を返すメソッドには `<returns>` を書かない
+- 型やメンバーの名前は `<see cref="..."/>` で書く。名前を変えたときに IDE が一緒に直し、間違った名前は警告されるため
+
+```csharp
+/// <summary>指定したシーンを読み込み、今のシーンと入れ替える。読み込み中に呼ばれたときは何もしないで戻る。</summary>
+/// <param name="sceneName">読み込むシーンの名前。<see cref="SceneNames"/> の定数を渡す。</param>
+/// <param name="cancellationToken">読み込みを待つのをやめるためのトークン。</param>
+public async UniTask LoadAsync(string sceneName, CancellationToken cancellationToken = default)
+```
+
+```csharp
+/// <summary>セーブデータを読み込む。</summary>
+/// <param name="cancellationToken">読み込みを待つのをやめるためのトークン。</param>
+/// <returns>
+/// 読み込んだセーブデータ。セーブデータがないときは <see cref="LoadSaveError.NotFound"/>、
+/// 読み込めない形に壊れているときは <see cref="LoadSaveError.Corrupted"/>。
+/// </returns>
+public async UniTask<Result<SaveData, LoadSaveError>> LoadAsync(CancellationToken cancellationToken = default)
+```
+
+### 書き漏らしの警告
+
+- `Scripts/Runtime/` の asmdef と同じフォルダに `csc.rsp` を置き、コンパイラーにドキュメントファイルを作らせる。これで、付け忘れ（CS1591）、引数の `<param>` の書き漏らし（CS1573）、`cref` の誤り（CS1574）が、Unity のコンソールと IDE に警告として出る
+- 警告を AI のレビューのヒントにも使う。そのため、出ていて当然の警告を残さない。`#pragma warning disable` や `-nowarn` で、ドキュメントコメントの警告を抑えない
+- `Scripts/Runtime/` に asmdef を足すときは、同じ内容の `csc.rsp` も一緒に置く。テストの asmdef には置かない（テストは「テスト」の節に従う）
+
+  ```text
+  -doc:Temp/Game.Runtime.xml
+  ```
+
+  ファイル名は asmdef の名前に合わせる。作ったファイルは使わないので、`Assets/` の外の `Temp/` に出す
+
+### Inspector に出すフィールド
+
+- `[SerializeField]` のフィールドには、すべて日本語の `[Tooltip]` を付ける。Inspector で値を入れる人が、コードを開かずに意味を知れるようにするため。単位や入れてよい値の範囲があれば、それも書く
+
+  ```csharp
+  [SerializeField, Tooltip("1秒に進むマスの数。")]
+  private float _speed;
+  ```
+
+- `[Tooltip]` の付け忘れは警告では見つからないので、レビューで確かめる
 
 ## キャンセル
 

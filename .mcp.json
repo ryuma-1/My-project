@@ -3,7 +3,11 @@
     "unity-editor-mcp": {
       "type": "stdio",
       "command": "unity",
-      "args": ["mcp", "--exclude-annotations", "destructive"]
+      "args": [
+        "mcp",
+        "--tools",
+        "console_get,console_status,test_run,test_status,test_list,test_cancel,script_recompile,script_recompile_status,editor_status,editor_search,editor_get_bug_report_args,editor_skill_info,runtime_status,editor_playmode_list_instances,editor_playmode_start,editor_playmode_stop,editor_playmode_pause,editor_playmode_set_run_in_background,runtime_set_target_frame_rate,runtime_set_time_scale,runtime_simulate_key,runtime_simulate_pointer,capture_game_view,capture_scene_view,capture_editor_window,scene_list_open,scene_get_hierarchy,gameobject_find,gameobject_get_selection,gameobject_set_selection,gameobject_create,gameobject_create_many,gameobject_rename,gameobject_set_active,gameobject_set_layer,gameobject_set_tag,gameobject_set_parent,gameobject_set_transform,gameobject_delete,component_get_properties,component_get_fields,component_add,component_set_properties,component_set_field,component_remove,prefab_instantiate,prefab_save_contents,asset_find,asset_read_text,asset_get_import_settings,authoring_get_root,authoring_set_root,asset_refresh,asset_create_folder,asset_move,asset_rename,asset_set_import_settings,material_get_properties,material_get_shader_properties,material_list_shaders,animation_animator_get_controller,animation_clip_get,animation_timeline_get,package_list,package_search,package_status,build_get_settings,build_status,build_list_platforms,build_list_profiles,build_target_list,build_target_switch_status,settings_audio_get,settings_graphics_get,settings_input_get,settings_physics_get,settings_player_get,settings_quality_get,settings_tags_layers_get,settings_time_get,settings_runtime_pipeline_get,diagnostics_get_performance,diagnostics_audit_status,diagnostics_memory_snapshot_status,diagnostics_profiler_record_status,diagnostics_profiler_targets,diagnostics_recent_analytics,job_status,job_wait,job_wait_status,job_wait_cancel,job_cancel,pipeline_list_commands,pipeline_progress,script_attach"
+      ]
     }
   }
 }

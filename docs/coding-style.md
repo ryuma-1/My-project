@@ -121,5 +121,5 @@ public void LoadAsync_TitleToField_KeepsRootScope()
 
 ### 準備
 
-- 準備はテストごとに行う（`[SetUp]`、`[UnitySetUp]`）。テストどうしが状態を共有せず、どれか1つだけを実行しても、どの順に実行しても結果が変わらないようにする
+- 準備はテストごとに行う（`[SetUp]`、`[UnitySetUp]`）。テストごとに前提の状態を作り直し、どれか1つだけを実行しても、どの順に実行しても結果が変わらないようにする
 - `[OneTimeSetUp]`、`[UnityOneTimeSetUp]` は、準備が重く、テストが状態を読むだけのときに限って使う

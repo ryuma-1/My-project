@@ -10,7 +10,7 @@ namespace Game.Tests
     {
         /// <summary>ビルド設定で有効なシーンは、Title、Field の順に並ぶ。</summary>
         [Test]
-        public void EnabledBuildScenes_AreTitleThenField()
+        public void EditorBuildSettings_ListsTitleThenField()
         {
             string[] paths = EditorBuildSettings.scenes.Where(s => s.enabled).Select(s => s.path).ToArray();
             Assert.That(paths, Is.EqualTo(new[]
@@ -22,7 +22,7 @@ namespace Game.Tests
 
         /// <summary>事前読み込みされる VContainerSettings のルートには、RootLifetimeScope が設定されている。</summary>
         [Test]
-        public void PreloadedVContainerSettings_RootLifetimeScope_IsRootLifetimeScope()
+        public void PreloadedVContainerSettings_HasRootLifetimeScope()
         {
             VContainerSettings settings = PlayerSettings.GetPreloadedAssets().OfType<VContainerSettings>().SingleOrDefault();
             Assert.That(settings, Is.Not.Null, "VContainerSettings が事前読み込みのアセットにない");

@@ -22,6 +22,7 @@ Bash から CLI を直接呼ぶ方法もある。`unity recompile` はコンパ�
 |---|---|---|---|---|
 | 最新版・更新 | CLI 1.3.0（2026-12-03、1.4.0 の通知あり）、Pipeline 1.2.0（2026-12-18） | 安定版 v10.3.0（2026-10-04）、beta 10.3.1 はほぼ毎日更新 | 2.2.1（2026-12-26）、2026 年に 161 リリース、破壊的変更が頻繁 | 1.5.0（2026-09-03）、最終コミット 2026-10-11 |
 | ライセンス | CLI はプロプライエタリ（無料）。プラグインは Unity Companion License | MIT | Apache-2.0（一部 PolyForm Shield） | MIT |
+| Claude Code の対応 | 最低版の明記なし。`unity mcp configure` が claude-code に対応。2.1.358 で動作を確認（ローカル） | 最低版の明記なし。2.1.269 での報告あり（[#1397](https://github.com/CoplayDev/unity-mcp/issues/1397)） | 最低版の明記なし。2.1.295 での接続不具合が修正済み（[#1016](https://github.com/IvanMurzak/Unity-MCP/issues/1016)） | 最低版の明記なし。Claude Code 関連の issue はすべてクローズ済み |
 | Unity 要件 | 6.0 以上 | 2021.3 以上 | 2022.3 以上（CI で 6000.3 をテスト） | package.json は 2022.3、README は「Unity 6 or later」（食い違い） |
 | 実行時の要件 | `unity` が PATH にあること | Python 3.10+ と uv/uvx | ネイティブバイナリを `Library/` にダウンロード（既定はクラウド接続） | Node.js 18+ と npm、`npm run build` |
 | コンソール | `console_get` | `read_console` | RQL `console` | `get_console_logs` |
@@ -49,7 +50,9 @@ Bash から CLI を直接呼ぶ方法もある。`unity recompile` はコンパ�
 
 テレメトリは環境変数で止められる。`DO_NOT_TRACK=1` または `UGS_CLI_TELEMETRY_DISABLED=1`、起動カウントは `UNITY_NO_CLI_INVOKED_TELEMETRY=1`、クラッシュレポートは `UNITY_NO_CRASH_REPORT=1`、更新チェックは `UNITY_NO_UPDATE_CHECK=1`。アカウント単位では `unity analytics opt-out` で止められる（[Turn off data collection](https://docs.unity.com/en-us/unity-cli/data-collection-privacy-controls/turn-off-data-collection)）。プロジェクト名、パス、プロジェクトの内容は送信されない（[Data collection and privacy](https://docs.unity.com/en-us/unity-cli/data-collection-privacy-controls)）。
 
-### 推奨構成の案（推論。この形のまま動作確認はしていない）
+### 推奨構成の案（調査時点の案。採用しなかった）
+
+採用した設定はサーバー名が `unity-editor-mcp` で、env と deny ルールを含まない。[unity-mcp.md](../unity-mcp.md) を参照。
 
 `Packages/manifest.json` は変更不要。`com.unity.pipeline` 1.2.0 が入っている。リポジトリ直下の `.mcp.json` の案は次のとおり。
 
@@ -82,8 +85,10 @@ Bash から CLI を直接呼ぶ方法もある。`unity recompile` はコンパ�
 | 二次情報 | Coplay と AI Assistant が Unity 6.3 以上で DLL 衝突する | [GameDev AI Hub](https://gamedevaihub.com/claude-code-unity-mcp-setup/)（ベンダー系ブログ） |
 | 二次情報 | MCP のツール定義が 2 万〜2.8 万トークン程度を消費する | [Better Design](https://better-design.com/blog/unity-mcp)、[StraySpark](https://www.strayspark.studio/blog/claude-code-unity-what-works-2026)（いずれも競合製品の販売元） |
 | 推論 | 上の `.mcp.json` と deny ルールで目的の三機能が使え、C# 任意実行は塞がる | 確認済みの事実からの組み立て |
-| 推論 | `unity mcp configure claude-code` は local スコープに `--tool-groups` 付きで登録する | CLI バイナリ内の文字列とヘルプから推定。`--dry-run` で確定できる |
-| 未検証 | `test_run` 応答の JSON スキーマ。`--project-path .` が使えるか。`--tools` 許可リストの実際の挙動 | 実行していない |
+| 確認済み（ローカル） | `unity mcp configure claude-code` は `claude mcp add --scope user --transport stdio unity-editor-mcp unity mcp -- --tool-groups` を実行する | 2026-12-26 に `--dry-run` で確認 |
+| 確認済み（ローカル） | `--exclude-annotations destructive` で外れるツールには `capture_*`（画面の撮影）、`console_clear`、`script_eval`、`script_run` も含まれる | 2026-12-26 に除外前後の `tools/list` を比較 |
+| 確認済み（ローカル） | `.mcp.json`（`unity mcp --exclude-annotations destructive`）経由で、Claude Code から `console_get` でログを取り、`test_run` で EditMode テスト 11 件の結果（各テストの fullName、status、message、stackTrace）を受け取れた。`console_status` は `groundTruth.compilationFailed` と `compiling` を返す。`--project-path` なしでも、リポジトリ直下から起動すればエディタが見つかる | 2026-12-26 に MCP の JSON-RPC と `claude -p --mcp-config .mcp.json` で確認 |
+| 未検証 | `--tools` 許可リストの実際の挙動。テストが失敗したときの `test_run` の応答 | 実行していない |
 | 未検証 | `unity mcp` がツール呼び出しごとにテレメトリを送るか。MCP 接続に `unity auth login` が必要か。1.4.0 のリリースノートの内容 | 公式に記載が見つからない |
 | 未検証 | Funplay・emeryporter が Unity 6.3 で動くか。Coplay と AI Assistant の衝突がこの版でも起きるか | 実機で確認していない |
 
@@ -91,4 +96,4 @@ Bash から CLI を直接呼ぶ方法もある。`unity recompile` はコンパ�
 
 この調査で見えたのは、比較の軸が機能の多さよりも、既存の環境とどれだけ衝突しないかにあるということだ。主要四候補は、三つの目的の機能そのものはどれもそろえている。差がついたのはパスの空白、manifest に入っているパッケージ、コミットできる設定かどうかという、このリポジトリ固有の条件である。公式 CLI はそのすべてに当てはまらず、しかもすでにインストールされていた。一方で、「C# 任意実行を無効にできない」という性質は公式でも同じだった。安全性は MCP サーバーを選ぶことでは決まらず、Claude Code の deny ルールで決まる。
 
-ユーザーが決めるべき点は五つある。一つ目は使い方で、MCP（`.mcp.json`）、Bash での CLI 直接呼び出し（トークン消費が少ない）、両方の併用のどれにするか。二つ目は公開範囲で、`--exclude-annotations destructive`（130 ツール、シーンやアセットの書き換えを含む）と、`--tools` による三目的だけの許可リストのどちらにするか。三つ目は C# 任意実行（`script_eval` / `unity eval`）を deny で完全に塞ぐか、確認付きで許可するか。四つ目は `.mcp.json` に `--project-path` を書くか（書くならマシン依存になる）と、テレメトリ停止の環境変数を入れるか。五つ目は、作業前に CLI を 1.3 以上へ（`unity self-update`）、プラグインを 0.1.12-beta へ更新するかどうか。導入前に `unity mcp configure claude-code --dry-run` を一度実行すれば、公式が生成するエントリと上の案との差を確認できる。
+調査時点では、使い方（MCP か Bash での CLI 直接呼び出しか）、公開範囲、C# 任意実行を deny で塞ぐか、`.mcp.json` の細部、CLI とプラグインの更新が未決だった。決めた内容は [ADR-0009](../adr/0009-unity-cli-mcp-for-editor-access.md) にある。

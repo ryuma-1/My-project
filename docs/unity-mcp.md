@@ -6,7 +6,7 @@ Claude Code は、Unity 公式の Unity CLI に含まれる MCP サーバー（`
 
 - Unity 側: `com.unity.pipeline` パッケージ（`Packages/manifest.json` に入っている）が、エディタの中で 127.0.0.1 だけに開いたサーバーを立てる。接続に使うトークンは `Library/Pipeline/` にあり、コミットされない。
 - Claude Code 側: リポジトリ直下の `.mcp.json` に書いた `unity-editor-mcp` サーバーを、Claude Code が `unity mcp --exclude-annotations destructive` として起動する。このサーバーが開いているエディタを見つけてつなぐ。
-- `--exclude-annotations destructive` で、削除、C# の任意実行（`script_eval`、`script_run`）、画面の撮影（`capture_*`）など、destructive の注釈が付いたツールを外している。
+- `--exclude-annotations destructive` で、destructive の注釈が付いたツールを外している。何が外れて何が残るかは [ADR-0009](adr/0009-unity-cli-mcp-for-editor-access.md) にある。
 
 ## 導入
 

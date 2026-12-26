@@ -4,7 +4,7 @@ Claude Code がエディタのコンソールのログを読み、EditMode テ�
 
 公式 CLI を選んだのは、この環境で引っかかる点がないためである。CLI は無料で、Unity AI の契約は要らない。Unity 側に要る `com.unity.pipeline` はすでに `Packages/manifest.json` に入っていた。設定にマシンごとのパスや秘密情報が入らないため、`.mcp.json` をそのままコミットできる。Unity の AI Assistant パッケージに内蔵されていた MCP サーバーは非推奨になり、Unity はこの CLI への移行を案内している。候補の比較と出典は [unity-mcp-survey.md](../research/unity-mcp-survey.md) にある。
 
-公開するツールの範囲は、destructive の注釈が付いたものを外す形にした。目的の 3 つ（ログ、テスト、コンパイル）のほか、シーンの階層や選択中のオブジェクトを読む、GameObject を作る、プロパティを変えるなど、元に戻せる操作は残る。
+公開するツールの範囲は、destructive の注釈が付いたものを外す形にした。外れるのは、アセットやオブジェクトの削除、C# の任意実行（`script_eval`、`script_run`）、設定の書き換え、ビルド、画面の撮影（`capture_*`）などである。目的の 3 つ（ログ、テスト、コンパイル）のほか、シーンの階層や選択中のオブジェクトを読む操作と、GameObject の作成、コンポーネントのプロパティの変更、シーンの保存など、シーンやアセットの一部を書き換える操作は残る。
 
 ## Considered Options
 
@@ -20,5 +20,5 @@ Claude Code がエディタのコンソールのログを読み、EditMode テ�
 - 各マシンで Unity CLI をインストールし、`unity` が PATH にある必要がある。
 - ツールはエディタが開いているときだけ使える。
 - 画面を PNG で撮るツール（`capture_*`）も destructive 扱いのため、MCP からは使えない。画面の状態は、シーンの階層などのデータで確かめる。
-- C# の任意実行は MCP からは外れるが、Unity CLI 自身は無効にできない。Bash から `unity eval` などを呼べば実行できるため、Claude Code の Bash の許可で止める。
+- C# の任意実行は MCP からは外れるが、Unity CLI 自身は無効にできない。Bash から `unity eval` などを呼べば実行できる。Claude Code の deny ルールでの封じ込めは今回入れておらず、Claude Code が Bash の実行前に求める許可で止める。
 - ツールの数（約 130）は CLI と Pipeline の版で変わる。版を上げたら、外したいツールが外れているかを確かめる。

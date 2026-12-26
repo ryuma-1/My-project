@@ -2,6 +2,7 @@
 # check-lfs.sh と check-meta.sh のテスト。
 # テストごとに一時フォルダーへ git init し、ファイルを index に置いてからスクリプトを実行する。
 # ファイルは git hash-object で直接置くため、手元の git-lfs の設定に左右されない。
+# new_repo は .gitattributes をコミットし、そこに base というブランチを作る。check-lfs.sh は base..HEAD を調べる。
 set -uo pipefail
 
 scripts_dir="$(cd "$(dirname "$0")" && pwd)"
@@ -18,6 +19,13 @@ new_repo()
     git -C "$repo" init -q
     printf '*.wav filter=lfs diff=lfs merge=lfs -text\n' > "$repo/.gitattributes"
     git -C "$repo" add .gitattributes
+    commit 'base'
+    git -C "$repo" branch base
+}
+
+commit()
+{
+    git -C "$repo" -c user.name=test -c user.email=test@example.com commit -q -m "$1"
 }
 
 # 中身 $2 のファイルをパス $1 として index に置く
@@ -32,7 +40,7 @@ stage()
 expect()
 {
     local output status
-    output="$(cd "$repo" && "$scripts_dir/$3" 2>&1)"
+    output="$(cd "$repo" && "$scripts_dir/$3" base 2>&1)"
     status=$?
     if { [ "$1" = pass ] && [ $status -eq 0 ]; } || { [ "$1" = fail ] && [ $status -ne 0 ]; }
     then
@@ -49,7 +57,7 @@ expect()
 expect_output()
 {
     local output
-    output="$(cd "$repo" && "$scripts_dir/$2" 2>&1)" && { echo "NG: $1 (成功してしまった)"; failures=$((failures + 1)); rm -rf "$repo"; return; }
+    output="$(cd "$repo" && "$scripts_dir/$2" base 2>&1)" && { echo "NG: $1 (成功してしまった)"; failures=$((failures + 1)); rm -rf "$repo"; return; }
     if grep -qF -- "$3" <<< "$output"
     then
         echo "ok: $1"
@@ -65,12 +73,30 @@ expect_output()
 
 new_repo
 stage Assets/Audio/bgm.wav 'RIFF....WAVEfmt raw audio'
+commit 'add raw wav'
 expect fail "LFS の対象の拡張子が LFS に入っていなければ失敗する" check-lfs.sh
 
 new_repo
 stage Assets/Audio/bgm.wav "$lfs_pointer"
 stage Assets/Sprites/hero.png 'PNG raw pixels'
+commit 'add assets'
 expect pass "LFS の対象は LFS に入り、対象外はそのままなら成功する" check-lfs.sh
+
+new_repo
+stage Assets/Audio/bgm.wav 'RIFF....WAVEfmt raw audio'
+commit 'add raw wav'
+stage Assets/Audio/bgm.wav "$lfs_pointer"
+commit 'move wav to LFS'
+expect fail "途中のコミットで LFS に入っていなければ、後で直しても失敗する" check-lfs.sh
+
+new_repo
+stage Assets/Audio/theme.ogg 'OggS raw audio'
+commit 'add ogg before it was an LFS target'
+printf '*.wav filter=lfs diff=lfs merge=lfs -text\n*.ogg filter=lfs diff=lfs merge=lfs -text\n' > "$repo/.gitattributes"
+git -C "$repo" add .gitattributes
+stage Assets/Audio/theme.ogg "$lfs_pointer"
+commit 'make ogg an LFS target'
+expect pass "そのコミットの時点で LFS の対象でなければ求めない" check-lfs.sh
 
 # リポジトリの .gitattributes を、CI の Linux と同じく大文字と小文字を区別する設定で使う
 new_repo
@@ -79,6 +105,7 @@ git -C "$repo" add .gitattributes
 git -C "$repo" config core.ignorecase false
 stage Assets/Audio/BGM.WAV 'RIFF....WAVEfmt raw audio'
 stage Assets/Fonts/Gothic.TTF 'raw font'
+commit 'add uppercase assets'
 expect_output "拡張子が大文字でも LFS の対象として調べる" check-lfs.sh 'Assets/Fonts/Gothic.TTF'
 
 # --- check-meta.sh ---

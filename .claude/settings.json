@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "deny": [
+      "mcp__unity-editor-mcp__script_eval",
+      "mcp__unity-editor-mcp__script_run",
+      "mcp__unity-editor-mcp__script_methodreload_reload",
+      "mcp__unity-editor-mcp__script_methodreload_reload_editor",
+      "mcp__unity-editor-mcp__script_methodreload_reload_player",
+      "mcp__unity-editor-mcp__job_start",
+      "mcp__unity-editor-mcp__job_batch",
+      "mcp__unity-editor-mcp__editor_invoke_menu",
+      "Bash(unity command *)",
+      "Bash(unity cmd *)",
+      "Bash(unity eval *)",
+      "Bash(unity run *)",
+      "Bash(unity mcp *)"
+    ]
+  }
+}

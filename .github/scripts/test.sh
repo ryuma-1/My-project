@@ -72,6 +72,15 @@ stage Assets/Audio/bgm.wav "$lfs_pointer"
 stage Assets/Sprites/hero.png 'PNG raw pixels'
 expect pass "LFS の対象は LFS に入り、対象外はそのままなら成功する" check-lfs.sh
 
+# リポジトリの .gitattributes を、CI の Linux と同じく大文字と小文字を区別する設定で使う
+new_repo
+cp "$scripts_dir/../../.gitattributes" "$repo/.gitattributes"
+git -C "$repo" add .gitattributes
+git -C "$repo" config core.ignorecase false
+stage Assets/Audio/BGM.WAV 'RIFF....WAVEfmt raw audio'
+stage Assets/Fonts/Gothic.TTF 'raw font'
+expect_output "拡張子が大文字でも LFS の対象として調べる" check-lfs.sh 'Assets/Fonts/Gothic.TTF'
+
 # --- check-meta.sh ---
 
 new_repo

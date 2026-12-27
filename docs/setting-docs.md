@@ -26,7 +26,7 @@
 | [ideas.md](ideas.md) | まだ決まらない案 |
 | [GLOSSARY.md](../GLOSSARY.md) | 用語の定義。設定資料では定義を書き直さず、リンクする |
 | [game-premise.md](game-premise.md) | ジャンル、規模、作品の方針など、企画全体の前提 |
-| [experience-design.md](experience-design.md) | プレイヤーの体験をどう作るかの方針 |
+| [experience-design.md](experience-design.md) | プレイヤーの体験をどう作るかの方針（直感、驚き、物語）。企画全体の前提は game-premise.md に書く |
 | [adr/](adr/) | 後から変えにくい判断の理由 |
 
 同じ内容を2か所に書かない。ideas.md の案が決まったら、設定資料（作品の方針なら game-premise.md）へ移し、ideas.md からは消す。

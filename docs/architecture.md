@@ -43,14 +43,16 @@ Rails と前提が違う点に注意する。
 ```text
 Assets/_Project/Scripts/Runtime/
 ├── Core/     Game.Core     シーンの切り替え、ゲーム全体の状態
-├── Models/   Game.Models   2つ以上の画面で使う Model
+├── Models/   Game.Models   2つ以上の画面で使う Model（必要になったときに作る）
 ├── Title/    Game.Title    Title の Flow、View、Title だけで使う Model
 └── Field/    Game.Field    Field の Flow、View、Field だけで使う Model
 ```
 
 - 「画面」は、自分の LifetimeScope を持つ単位を指す。Unity のシーンとは限らない。町やダンジョンなど、マップのシーンがいくつあっても Field は1つ
 - フォルダ1つにつき asmdef を1つ置く。画面のアセンブリは `Game.Core` と `Game.Models` だけを参照し、画面どうしは参照しない
+- `Game.Core` は `Game.Models` を参照してよい（`RootLifetimeScope` にシーンをまたぐ Model を登録するため）。`Game.Models` は Game のどのアセンブリも参照しない
 - 1つの画面だけで使う Model はその画面のフォルダに、2つ以上の画面で使う Model は `Models/` に置く。別の画面の Model を使おうとするとコンパイルエラーになるので、そのときに `Models/` へ移す。置き場所を見れば、どこで使われているかが分かる
+- `Models/` と `Game.Models` の asmdef は、2つ以上の画面で使う Model が初めてできたときに作る。スクリプトのない asmdef は、コンパイルのたびに警告が出るため（[調査](research/asmdef-split.md)）
 - マップごとのコードは作らない。仕掛け（扉、押せる岩など）は、どのマップにも置ける部品として `Field/` に作る
 
 ### エディタで作るデータ
@@ -66,7 +68,9 @@ Assets/_Project/Maps/
 
 ### テスト
 
-`Tests/` の下も、`Scripts/Runtime/` と同じフォルダ構成にする。
+- テストの asmdef は `Tests/EditMode/` と `Tests/PlayMode/` の2つだけにする
+- その中に、`Scripts/Runtime/` と同じフォルダを切る（`Tests/EditMode/Core/` など）
+- 画面をまたぐテストと、プロジェクトの設定のテストは、`EditMode/` か `PlayMode/` の直下に置く
 
 ## 部品どうしのやり取り
 
@@ -74,7 +78,51 @@ Assets/_Project/Maps/
 - 変化の通知（「フラグが変わった」など）は、Model が R3 で公開し、受け取る側がその Model を DI で受け取って購読する
 - 画面に値を反映するときも、R3 の `ReactiveProperty` を使ってよい
 - 演算子は必要な分だけ使い、長くつなげない
-- 購読は、購読する側の寿命に合わせて解除する
+- 購読は、購読する側の寿命に合わせて解除する（次の節）
+
+### R3 の購読の解除
+
+`Subscribe` が返す `IDisposable` は、必ず次のどれかで手放す。捨てると、購読する側が消えた後も通知を受け続ける。
+
+| 購読する側 | 書き方 |
+| --- | --- |
+| View（MonoBehaviour） | `.AddTo(this)`。GameObject が破棄されたときに解除される |
+| Flow など、LifetimeScope に登録したクラス | `IDisposable` を実装し、購読を `DisposableBag` のフィールドに `.AddTo(ref _disposables)` で集め、`Dispose` で解除する。VContainer がスコープの破棄時に `Dispose` を呼ぶ |
+
+```csharp
+/// <summary>例: 進行フラグが変わったら、扉の見た目を切り替える。</summary>
+public sealed class DoorFlow : IStartable, IDisposable
+{
+    private readonly ProgressFlags _flags;
+    private readonly DoorView _view;
+    private DisposableBag _disposables;
+
+    /// <summary>VContainer が依存を渡して生成する。</summary>
+    /// <param name="flags">変化を購読する進行フラグ。</param>
+    /// <param name="view">見た目を切り替える扉。</param>
+    public DoorFlow(ProgressFlags flags, DoorView view)
+    {
+        _flags = flags;
+        _view = view;
+    }
+
+    /// <inheritdoc/>
+    public void Start()
+    {
+        _flags.Changed.Subscribe(_view.Refresh).AddTo(ref _disposables);
+    }
+
+    /// <inheritdoc/>
+    public void Dispose()
+    {
+        _disposables.Dispose();
+    }
+}
+```
+
+- `DisposableBag` は構造体なので、`readonly` を付けない。付けるとコピーに足され、解除されなくなる
+- VContainer が `Dispose` を呼ぶのは、コンテナが生成したものだけ。`RegisterInstance` で渡したものは、渡した側が解除する
+- Model は、持っている `Subject` や `ReactiveProperty` を自分の `Dispose` で解除する。外へは `Observable<T>` や `ReadOnlyReactiveProperty<T>` の型で公開し、購読する側が値を流すコードを書けないようにする（キャストすれば流せるので、型で示す約束にとどまる）
 
 ## DI への登録
 

@@ -124,10 +124,10 @@ public async UniTask<Result<SaveData, LoadSaveError>> LoadAsync(CancellationToke
 
 - `Scripts/Runtime/` の asmdef と同じフォルダに `csc.rsp` を置き、コンパイラーにドキュメントファイルを作らせる。これで、付け忘れ（CS1591）、引数の `<param>` の書き漏らし（CS1573）、`cref` の誤り（CS1574）が、Unity のコンソールと IDE に警告として出る
 - 警告を AI のレビューのヒントにも使う。そのため、出ていて当然の警告を残さない。`#pragma warning disable` や `-nowarn` で、ドキュメントコメントの警告を抑えない
-- `Scripts/Runtime/` に asmdef を足すときは、同じ内容の `csc.rsp` も一緒に置く。テストの asmdef には置かない（テストは「テスト」の節に従う）
+- `Scripts/Runtime/` に asmdef を足すときは、同じ形の `csc.rsp` も一緒に置く。テストの asmdef には置かない（テストは「テスト」の節に従う）
 
   ```text
-  -doc:Temp/Game.Runtime.xml
+  -doc:Temp/Game.Core.xml
   ```
 
   ファイル名は asmdef の名前に合わせる。作ったファイルは使わないので、`Assets/` の外の `Temp/` に出す

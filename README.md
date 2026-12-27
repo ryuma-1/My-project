@@ -59,6 +59,7 @@ CLAUDE.md          Claude Code 向けの指示とコーディング規約
 以下の資料には物語のネタバレが含まれるものがある。
 
 - [企画の前提](docs/game-premise.md)
+- [体験のデザイン](docs/experience-design.md)
 - [用語集](GLOSSARY.md)
 - [まだ決まらない案](docs/ideas.md)
 - [設定資料のまとめ方](docs/setting-docs.md)

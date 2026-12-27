@@ -1,7 +1,8 @@
 {
-    "name": "Game.Runtime",
-    "rootNamespace": "Game",
+    "name": "Game.Field",
+    "rootNamespace": "Game.Field",
     "references": [
+        "Game.Core",
         "UniTask",
         "VContainer",
         "Unity.InputSystem"

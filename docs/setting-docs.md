@@ -8,8 +8,10 @@
 | --- | --- | --- |
 | `docs/characters/` | 登場人物 | 1人1ファイル |
 | `docs/worldbuilding/` | 歴史、社会、魔法と技術、地域や地名など | 1テーマ（または1地域）1ファイル |
-| `docs/story/` | あらすじ、章構成、演出 | あらすじは `synopsis.md`、章構成は `chapters.md` にまとめる |
+| `docs/narrative/` | [物語](../GLOSSARY.md)の内容と語り方 | 物語内容（あらすじ、結末）は `synopsis.md`、物語言説（語り口、明かす順番、演出、操作を通した見せ方）は `discourse.md`、章構成は `chapters.md` にまとめる |
 
+- 1つの場面に物語内容と物語言説の両方があるときは、出来事を `synopsis.md`、見せ方を `discourse.md` に分けて書き、リンクでつなぐ
+- 登場人物と舞台も物語内容だが、詳しい設定は `docs/characters/` と `docs/worldbuilding/` に書く
 - ファイル名は英語の小文字とハイフンにする（例: `protagonist.md`、`magic-and-technology.md`）
 - キャラクターと世界観の資料は、テンプレートをコピーして作る（[キャラクター](characters/_template.md)、[世界観](worldbuilding/_template.md)）
 
@@ -26,7 +28,7 @@
 | [ideas.md](ideas.md) | まだ決まらない案 |
 | [GLOSSARY.md](../GLOSSARY.md) | 用語の定義。設定資料では定義を書き直さず、リンクする |
 | [game-premise.md](game-premise.md) | ジャンル、規模、作品の方針など、企画全体の前提 |
-| [experience-design.md](experience-design.md) | プレイヤーの体験をどう作るかの方針（直感、驚き、物語）。企画全体の前提は game-premise.md に書く |
+| [experience-design.md](experience-design.md) | プレイヤーの体験をどう作るかの方針（直感、驚き、プレイヤーの物語）。企画全体の前提は game-premise.md に書く |
 | [adr/](adr/) | 後から変えにくい判断の理由 |
 
 同じ内容を2か所に書かない。ideas.md の案が決まったら、設定資料（作品の方針なら game-premise.md）へ移し、ideas.md からは消す。

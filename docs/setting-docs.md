@@ -8,9 +8,9 @@
 | --- | --- | --- |
 | `docs/characters/` | 登場人物 | 1人1ファイル |
 | `docs/worldbuilding/` | 歴史、社会、魔法と技術、地域や地名など | 1テーマ（または1地域）1ファイル |
-| `docs/narrative/` | [物語](../GLOSSARY.md)の内容と語り方 | 物語内容（あらすじ、結末）は `synopsis.md`、物語言説（語り口、明かす順番、演出、操作を通した見せ方）は `discourse.md`、章構成は `chapters.md` にまとめる |
+| `docs/narrative/` | [物語](../GLOSSARY.md)の内容と語り方 | 物語内容（あらすじ、結末）は `story.md`、物語言説（語り口、明かす順番、演出、操作を通した見せ方）は `discourse.md`、章構成は `chapters.md` にまとめる |
 
-- 1つの場面に物語内容と物語言説の両方があるときは、出来事を `synopsis.md`、見せ方を `discourse.md` に分けて書き、リンクでつなぐ
+- 1つの場面に物語内容と物語言説の両方があるときは、出来事を `story.md`、見せ方を `discourse.md` に分けて書き、リンクでつなぐ
 - 登場人物と舞台も物語内容だが、詳しい設定は `docs/characters/` と `docs/worldbuilding/` に書く
 - ファイル名は英語の小文字とハイフンにする（例: `protagonist.md`、`magic-and-technology.md`）
 - キャラクターと世界観の資料は、テンプレートをコピーして作る（[キャラクター](characters/_template.md)、[世界観](worldbuilding/_template.md)）

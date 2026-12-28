@@ -1,6 +1,6 @@
-# あらすじ
+# 物語内容
 
-[物語内容](../../GLOSSARY.md)の骨組み。どう語るかは[物語言説](discourse.md)、用語の定義は [GLOSSARY.md](../../GLOSSARY.md)、勇者とアイテムの仕組みは[勇者とアイテム](../worldbuilding/heroes-and-the-item.md)、主人公の人物像は[主人公](../characters/protagonist.md)、章ごとの割り振りは[章構成](chapters.md)を参照。
+物語の骨組みになる、作中の出来事。どう語るかは[物語言説](discourse.md)、用語の定義は [GLOSSARY.md](../../GLOSSARY.md)、勇者とアイテムの仕組みは[勇者とアイテム](../worldbuilding/heroes-and-the-item.md)、主人公の人物像は[主人公](../characters/protagonist.md)、章ごとの割り振りは[章構成](chapters.md)を参照。
 
 ## あらすじ
 

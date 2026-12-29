@@ -9,6 +9,7 @@ namespace Game.Field
         /// <inheritdoc/>
         protected override void Configure(IContainerBuilder builder)
         {
+            builder.RegisterComponentInHierarchy<ProtagonistMovement>();
             builder.RegisterEntryPoint<FieldFlow>();
         }
     }

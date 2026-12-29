@@ -168,7 +168,13 @@ public async UniTask<Result<SaveData, LoadSaveError>> LoadAsync(CancellationToke
   ```
 
 - `.editorconfig` ではこの誤用を検出できないので、レビューで確かめる
-- `[SerializeField]` の参照が設定されていないときの検出方法は〔未定〕（#12 で決める）
+
+### 設定されていない参照の検出
+
+- `[SerializeField]` の参照は、すべて Inspector で設定する。空のままでもよい参照は作らない
+- 設定漏れは、EditMode テストの `SerializedReferenceTests` で見つける。`Assets/_Project/` のすべてのシーンとプレハブを開き、自作のコンポーネントの参照（配列の要素と、入れ子にしたクラスの中も含む）が空なら、場所とフィールドの名前を出して失敗する
+- そのため、設定漏れを調べる null の確認やログを、コンポーネントの側には書かない
+- シーンに置いて使うプレハブの参照のうち、シーンの物を指すものは、プレハブの側では空になり、このテストに失敗する。そうした参照は `[SerializeField]` にせず、DI で受け取る
 
 ## テスト
 

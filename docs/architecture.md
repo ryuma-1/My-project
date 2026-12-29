@@ -64,6 +64,7 @@ Assets/_Project/Maps/
 ```
 
 - マップのデータは、マップごとのフォルダにまとめる
+- マップのシーンにカメラは置かない。`FieldLifetimeScope` が `Prefabs/FieldCamera.prefab` から生成し、設定をどのマップでも同じにする。映る範囲を見たいときはプレハブを一時的に置き、保存する前に消す（消し忘れは EditMode テストの `MapSceneTests` で見つかる）
 - マップ以外の画面のシーン（Title など）は `Scenes/` に置く
 
 ### テスト

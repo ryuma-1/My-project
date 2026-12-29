@@ -16,7 +16,7 @@ namespace Game.Tests
             Assert.That(paths, Is.EqualTo(new[]
             {
                 "Assets/_Project/Scenes/Title.unity",
-                "Assets/_Project/Scenes/Field.unity",
+                "Assets/_Project/Maps/Field/Field.unity",
             }));
         }
 

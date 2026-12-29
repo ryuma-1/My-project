@@ -5,6 +5,7 @@
         "UnityEngine.TestRunner",
         "UnityEditor.TestRunner",
         "Game.Core",
+        "Game.Field",
         "VContainer",
         "Unity.InputSystem"
     ],

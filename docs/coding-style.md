@@ -173,7 +173,8 @@ public async UniTask<Result<SaveData, LoadSaveError>> LoadAsync(CancellationToke
 
 - `[SerializeField]` の参照は、すべて Inspector で設定する。空のままでもよい参照は作らない
 - 設定漏れは、EditMode テストの `SerializedReferenceTests` で見つける。`Assets/_Project/` のすべてのシーンとプレハブを開き、自作のコンポーネントの参照（配列の要素と、入れ子にしたクラスの中も含む）が空なら、場所とフィールドの名前を出して失敗する
-- そのため、設定漏れを調べる null の確認やログを、コンポーネントの側には書かない
+- そのため、設定漏れを調べる null の確認やログを、コンポーネントの側には書かない。テストをすり抜けた設定漏れは、使ったときに Unity が投げる例外で止まる（[error-handling.md](error-handling.md)）
+- 要素が0個の配列、ScriptableObject のアセットの中、スクリプトが見つからないコンポーネントは、このテストでは見つからない
 - シーンに置いて使うプレハブの参照のうち、シーンの物を指すものは、プレハブの側では空になり、このテストに失敗する。そうした参照は `[SerializeField]` にせず、DI で受け取る
 
 ## テスト

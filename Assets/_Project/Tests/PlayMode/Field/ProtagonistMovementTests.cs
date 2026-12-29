@@ -32,8 +32,8 @@ namespace Game.Tests.Field
             await HoldStickAsync(Vector2.right, 0.5f);
 
             Vector2 moved = (Vector2)protagonist.transform.position - start;
-            Assert.That(moved.x, Is.GreaterThan(1f));
-            Assert.That(moved.y, Is.EqualTo(0f).Within(0.01f));
+            Assert.That(moved.x, Is.GreaterThan(1f), "右へ歩いていない");
+            Assert.That(moved.y, Is.EqualTo(0f).Within(0.01f), "上下にずれた");
         }
 
         /// <summary>歩いている途中でスティックを離すと、主人公はその場で止まる。</summary>
@@ -61,8 +61,8 @@ namespace Game.Tests.Field
 
             await HoldStickAsync(Vector2.one, 0.1f);
 
-            Assert.That(straight, Is.GreaterThan(0f));
-            Assert.That(body.linearVelocity.magnitude, Is.EqualTo(straight).Within(0.01f));
+            Assert.That(straight, Is.GreaterThan(0f), "まっすぐ歩いていないので、速さを比べられない");
+            Assert.That(body.linearVelocity.magnitude, Is.EqualTo(straight).Within(0.01f), "斜めの速さが、まっすぐの速さと違う");
         }
 
         /// <summary>マップの左端の壁（x は 0 から 1）に向かって歩き続けると、体の左端が壁に触れた所で止まる。</summary>
@@ -103,9 +103,9 @@ namespace Game.Tests.Field
             return Object.FindAnyObjectByType<ProtagonistMovement>();
         }
 
-        private static async UniTask HoldStickAsync(Vector2 stick, float seconds, CancellationToken cancellationToken = default)
+        private async UniTask HoldStickAsync(Vector2 stick, float seconds, CancellationToken cancellationToken = default)
         {
-            InputSystem.QueueStateEvent(Gamepad.current, new GamepadState { leftStick = stick });
+            InputSystem.QueueStateEvent(_gamepad, new GamepadState { leftStick = stick });
             await UniTask.WaitForSeconds(seconds, cancellationToken: cancellationToken);
         }
     }

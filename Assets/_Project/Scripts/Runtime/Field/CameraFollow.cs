@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.Tilemaps;
+using VContainer;
 
 namespace Game.Field
 {
@@ -7,13 +8,19 @@ namespace Game.Field
     [RequireComponent(typeof(Camera))]
     public sealed class CameraFollow : MonoBehaviour
     {
-        [SerializeField, Tooltip("追いかける相手。")]
+        private Camera _camera;
         private Transform _target;
-
-        [SerializeField, Tooltip("カメラが映してよい範囲を決めるタイルマップ。画面（横20マス、縦11.25マス）以上の広さにする。")]
         private Tilemap _map;
 
-        private Camera _camera;
+        /// <summary>VContainer が依存を渡す。</summary>
+        /// <param name="protagonist">追いかける主人公。</param>
+        /// <param name="map">カメラが映してよい範囲を決めるタイルマップ。画面以上の広さがいる。</param>
+        [Inject]
+        public void Construct(ProtagonistMovement protagonist, Tilemap map)
+        {
+            _target = protagonist.transform;
+            _map = map;
+        }
 
         private void Awake()
         {

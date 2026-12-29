@@ -50,14 +50,14 @@ namespace Game.Tests
 
         /// <summary>参照を設定していないコンポーネントがあると、その場所とフィールドの名前が見つかる。</summary>
         [Test]
-        public void UnassignedReferencesIn_NewCameraFollow_ReportsEachField()
+        public void UnassignedReferencesIn_NewFieldLifetimeScope_ReportsEachField()
         {
-            _created = new GameObject("Camera", typeof(CameraFollow));
+            _created = new GameObject("Scope", typeof(FieldLifetimeScope));
 
             Assert.That(UnassignedReferencesIn(_created), Is.EqualTo(new[]
             {
-                "Camera: CameraFollow._target",
-                "Camera: CameraFollow._map",
+                "Scope: FieldLifetimeScope._cameraPrefab",
+                "Scope: FieldLifetimeScope._ground",
             }));
         }
 

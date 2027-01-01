@@ -124,13 +124,14 @@ public async UniTask<Result<SaveData, LoadSaveError>> LoadAsync(CancellationToke
 
 - `Scripts/Runtime/` の asmdef と同じフォルダに `csc.rsp` を置き、コンパイラーにドキュメントファイルを作らせる。これで、付け忘れ（CS1591）、引数の `<param>` の書き漏らし（CS1573）、`cref` の誤り（CS1574）が、Unity のコンソールと IDE に警告として出る
 - 警告を AI のレビューのヒントにも使う。そのため、出ていて当然の警告を残さない。`#pragma warning disable` や `-nowarn` で、ドキュメントコメントの警告を抑えない
-- `Scripts/Runtime/` に asmdef を足すときは、同じ形の `csc.rsp` も一緒に置く。テストの asmdef には置かない（テストは「テスト」の節に従う）
+- `Scripts/Runtime/` に asmdef を足すときは、同じ形の `csc.rsp` も一緒に置く。テストの asmdef の `csc.rsp` には `-doc` を書かない（テストは「テスト」の節に従う）。`-nullable:enable` は「null 許容参照型」の節で決めたもので、どの asmdef にも書く
 
   ```text
   -doc:Temp/Game.Core.xml
+  -nullable:enable
   ```
 
-  ファイル名は asmdef の名前に合わせる。作ったファイルは使わないので、`Assets/` の外の `Temp/` に出す
+  `-doc` のファイル名は asmdef の名前に合わせる。作ったファイルは使わないので、`Assets/` の外の `Temp/` に出す
 
 ### Inspector に出すフィールド
 
@@ -155,6 +156,27 @@ public async UniTask<Result<SaveData, LoadSaveError>> LoadAsync(CancellationToke
 - MonoBehaviour が自分の破棄と一緒に止める処理には、`destroyCancellationToken` を渡す（UniTask の `GetCancellationTokenOnDestroy()` は使わない）
 - 呼んだ側が消えても続けたい処理（シーンの読み込みなど）は、渡さずに既定値のまま呼ぶ
 
+## null 許容参照型
+
+null が入ることのある参照には型に `?` を付け、null を入れないはずの所に null が入りそうなコードを、コンパイラーの警告で見つける。使うと決めた理由は [ADR-0013](adr/0013-nullable-reference-types.md) を参照。
+
+- テストも含むすべての asmdef で、同じフォルダの `csc.rsp` に `-nullable:enable` を書いて有効にする。ファイルごとの `#nullable` は書かない
+- 警告は残さない。`#pragma warning disable` や `-nowarn` でも抑えない
+- null がありうるフィールド、引数、戻り値、ローカル変数は `Item?` のように書く。`?` のない型には null を入れない
+- 想定内の失敗は、`?` を付けた戻り値ではなく `Result` で返す（[error-handling.md](error-handling.md)）
+- コンストラクターの後に必ず値が入る MonoBehaviour のフィールド（`[SerializeField]` の参照、`Awake` や `[Inject]` のメソッドで入れるもの）には `= null!` を付ける。コンパイラーには後から入ることが分からず、未初期化の警告（CS8618）が出るため
+
+  ```csharp
+  [SerializeField, Tooltip("地面のタイルマップ。")]
+  private Tilemap _ground = null!;
+
+  private Camera _camera = null!;
+  ```
+
+- MonoBehaviour でも、途中で本当に null になるフィールドは `= null!` ではなく `?` を付ける
+- `!` は、上の `= null!` のほかには、null にならないことが確かなのにコンパイラーには分からない所でだけ使う
+- 実行時に null が入るのを止める仕組みではない。JSON、null の注釈のないライブラリ（UniTask、VContainer、Input System など）、Inspector から来る null には警告が出ない。JSON とライブラリから来る値は、null がありうるなら受け取る所で確かめる。Inspector の設定漏れは、コンポーネントでは確かめず、次の節の `SerializedReferenceTests` で見つける
+
 ## Unity の Object の null
 
 - Unity の Object（MonoBehaviour、GameObject、ScriptableObject など）は、破棄された後も `== null` が `true` になるよう上書きされている。`?.`、`??`、`??=`、`is null` はこの上書きを通らず、破棄済みの Object を null ではないと判定する
@@ -167,7 +189,7 @@ public async UniTask<Result<SaveData, LoadSaveError>> LoadAsync(CancellationToke
   }
   ```
 
-- `.editorconfig` ではこの誤用を検出できないので、レビューで確かめる
+- `.editorconfig` でも null 許容参照型の警告でもこの誤用を検出できないので、レビューで確かめる
 
 ### 設定されていない参照の検出
 

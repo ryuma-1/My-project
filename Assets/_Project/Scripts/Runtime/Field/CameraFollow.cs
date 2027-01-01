@@ -8,9 +8,9 @@ namespace Game.Field
     [RequireComponent(typeof(Camera))]
     public sealed class CameraFollow : MonoBehaviour
     {
-        private Camera _camera;
-        private Transform _target;
-        private Tilemap _map;
+        private Camera _camera = null!;
+        private Transform _target = null!;
+        private Tilemap _map = null!;
 
         /// <summary>VContainer が依存を渡す。</summary>
         /// <param name="protagonist">追いかける主人公。</param>

@@ -9,10 +9,10 @@ namespace Game.Field
     public sealed class FieldLifetimeScope : LifetimeScope
     {
         [SerializeField, Tooltip("生成するカメラのプレハブ。")]
-        private CameraFollow _cameraPrefab;
+        private CameraFollow _cameraPrefab = null!;
 
         [SerializeField, Tooltip("地面のタイルマップ。カメラが映してよい範囲になる。画面（横20マス、縦11.25マス）以上の広さにする。")]
-        private Tilemap _ground;
+        private Tilemap _ground = null!;
 
         /// <inheritdoc/>
         protected override void Configure(IContainerBuilder builder)

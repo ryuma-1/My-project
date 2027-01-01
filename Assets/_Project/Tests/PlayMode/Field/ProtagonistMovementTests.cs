@@ -13,7 +13,7 @@ namespace Game.Tests.Field
 {
     public sealed class ProtagonistMovementTests
     {
-        private Gamepad _gamepad;
+        private Gamepad? _gamepad;
 
         [TearDown]
         public void RemoveGamepad()

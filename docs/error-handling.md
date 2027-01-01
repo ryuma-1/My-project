@@ -48,7 +48,7 @@
 
   ```csharp
   Result<SaveData, LoadSaveError> result = await _saveStore.LoadAsync(cancellationToken);
-  if (result.TryGetValue(out SaveData data))
+  if (result.TryGetValue(out SaveData? data))
   {
       _progress.Restore(data);
       await _sceneLoader.LoadAsync(SceneNames.Field, cancellationToken);
@@ -59,6 +59,7 @@
   }
   ```
 
+- 値の型（`TValue`）がクラスなどの参照型のときは、失敗すると `data` が null になるので、`out` の型に `?` を付ける（[coding-style.md](coding-style.md) の「null 許容参照型」）。`if` の中では null でないと判定されるので、確かめ直さなくてよい。`int` や enum などの値型のときは `?` を付けない
 - 失敗の側の分岐（上の `else if`）を書いたかどうかは、コンパイラでは分からないので、レビューで確かめる
 - `Match` は、両方の分岐で値を作るとき（表示する文章を選ぶなど）に使ってよい。ラムダの中では `await` を書けないので、非同期の処理を続けるときは `TryGetValue` と `TryGetError` で書く
 - `Unwrap` は、テストと、失敗しないことが確かな場所でだけ使う
@@ -109,7 +110,7 @@
 | `Ok(...)` | `Ok(TValue value)` | `Ok()` | 成功を作る |
 | `Err(TError error)` | ○ | ○ | 失敗を作る |
 | `IsOk`、`IsErr` | ○ | ○ | 成功か失敗か |
-| `TryGetValue(out TValue value)` | ○ | なし | 成功なら値を入れて `true` を返す |
+| `TryGetValue([MaybeNullWhen(false)] out TValue value)` | ○ | なし | 成功なら値を入れて `true` を返す |
 | `TryGetError(out TError error)` | ○ | ○ | 失敗なら理由を入れて `true` を返す |
 | `Match(onOk, onErr)` | ○ | ○ | 成功か失敗かで関数を選んで呼び、その戻り値を返す |
 | `Map(mapper)` | ○ | なし | 成功のときだけ値を変換する |

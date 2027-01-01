@@ -14,7 +14,7 @@ namespace Game.Tests
     /// <summary>自作のコンポーネントの [SerializeField] の参照が、設定されていないまま残っていないかを確かめる。</summary>
     public sealed class SerializedReferenceTests
     {
-        private GameObject _created;
+        private GameObject? _created;
 
         [TearDown]
         public void DestroyCreated()
